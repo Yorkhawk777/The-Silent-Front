@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暗战 1945 • High Command v1.0</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0b1419;--panel:#122329;--cream:#f0deb2;--muted:#b8b298;--gold:#e3b669;--line:#594e3a;--blue:#86c8df;--red:#f08364;--mono:Consolas,'Microsoft YaHei',monospace;--serif:Georgia,'Songti SC','SimSun',serif}
+body{margin:0;background:#080f15;color:var(--cream);font:15px/1.45 'Segoe UI','Microsoft YaHei',sans-serif}
+h1,h2,h3,p{margin:0}h2,h3{font-family:var(--serif);line-height:1.16}h2{font-size:clamp(23px,2vw,34px);color:#fff1cd}
+button,select,input{font:inherit;color:inherit;accent-color:var(--gold)}button,select{border:1px solid #786546;background:#172a30;padding:10px 17px;cursor:pointer;font-weight:600;box-shadow:inset 0 0 0 2px #0a161c;transition:color .15s,background-color .15s}
+button:hover:not(:disabled),button:focus-visible,select:hover{background-color:#374338;border-color:var(--gold);color:#fff3c8}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffe595;outline-offset:3px}
+button:disabled{opacity:.49;cursor:default}button:active:not(:disabled){translate:0 1px}
+button.primary,.selected{background-color:#e8c078;color:#191b18;box-shadow:inset 0 0 0 2px #b38342,0 3px #402c19;border-color:#ffe7a3}
+button.primary:hover:not(:disabled){color:#161c1b;background-color:#ffe0a1}
+button.small{font:600 13px var(--mono);padding:6px 11px}
+small,.cap{font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}.gold{color:var(--gold)}.blue{color:var(--blue)}.red{color:var(--red)}.purple{color:#d7a5cf}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center}.stack{display:grid;gap:14px}
+.title{position:relative;background:linear-gradient(90deg,#09101cc9,transparent 57%),url(assets/title.png) center/cover;height:100dvh;min-height:560px;overflow:hidden}
+.title:before,.scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#0c0b1412 3px 4px);z-index:1}
+.menu{position:absolute;z-index:3;left:9vw;top:49%;transform:translateY(-50%);width:clamp(300px,29vw,490px);text-align:center}
+.menu canvas{width:100%;height:auto;display:block;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 #361d1a)}
+.subtitle{font:bold clamp(16px,1.4vw,26px) var(--serif);letter-spacing:.29em;text-indent:.29em;color:#ffdea4;white-space:nowrap;text-shadow:1px 2px #080c12}
+.rule{display:flex;gap:14px;align-items:center;justify-content:center;color:#d3a661;margin:12px auto;font-size:14px}
+.rule:before,.rule:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}.rule:after{transform:rotate(180deg)}
+.menu nav{width:82%;margin:clamp(17px,4vh,50px) auto 0;display:grid;gap:10px}
+.menu button{position:relative;font:600 clamp(16px,1.3vw,23px) var(--serif);padding:clamp(10px,1.45vh,19px) 8px;background-color:#0f1d29ed;border:1px solid #a88352;box-shadow:inset 0 0 0 3px #0c1821,inset 0 0 0 4px #504536,0 4px 0 #080d12}
+.menu button:not(:disabled):hover,.menu button.play{background:#902d27;color:#ffe6b8;box-shadow:inset 0 0 0 3px #601c1c,inset 0 0 0 4px #d49156,0 4px #240f0d}
+.menu button.play:hover{background:#b13a2d}.menu button.play:before,.menu button.play:after{content:'◆';font-size:.55em;color:var(--gold);position:absolute;top:42%;left:8%}.menu button.play:after{left:auto;right:8%}
+.lock{width:10px;height:8px;background:currentColor;position:absolute;right:9%;top:49%}.lock:before{content:'';position:absolute;left:1px;top:-6px;width:4px;height:6px;border:2px solid;border-radius:5px}
+.edition{position:absolute;bottom:4%;right:3%;color:#f3dbada8;text-shadow:1px 1px #111}.menuFoot{margin-top:2vh;min-height:17px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25.8vw,455px);height:100dvh;min-height:590px}
+.west{min-width:0;display:flex;flex-direction:column;background:var(--ink)}
+.top{display:flex;align-items:center;gap:16px;padding:10px 18px;background:linear-gradient(#1d3037,#101f24);border-bottom:2px solid #ad8246;min-height:65px}
+.brand{font:bold clamp(16px,1.45vw,28px) var(--serif);color:var(--gold);white-space:nowrap}
+.round{border-left:1px solid var(--line);padding-left:14px}
+.victory{flex:1;max-width:530px;margin:auto;min-width:90px}.track{display:flex;gap:2px;position:relative;margin:5px 0}
+.track i{height:5px;flex:1;background:#864d3e}.track i:nth-child(n+17){background:#3b6e83}.track i:nth-child(16){background:#968c65}.track i.now{background:#fff3bb;box-shadow:0 0 8px #ffdb73;transform:scaleY(2)}
+.scene{position:relative;isolation:isolate;flex:1;min-height:0;background:linear-gradient(0deg,#080e17a1,transparent 30%),url(assets/room.png) center center/100% 100% no-repeat}
+.person{position:absolute;transform:translate(-50%,-100%);padding:0;background:none!important;border:0;box-shadow:none;width:17%;z-index:3;text-align:center}
+.sprite{display:block;margin:auto;aspect-ratio:1;background:url(assets/portraits.png) 0 0 /400% 200%;image-rendering:pixelated;width:100%;clip-path:inset(1% 1% 2% 1%);filter:drop-shadow(2px 2px 2px #090e14)}
+.person .sprite{margin-bottom:-4%;max-width:21vh;transition:transform .16s}
+.person:hover .sprite{transform:translateY(-5px)}
+.plate{display:block;position:relative;background:linear-gradient(110deg,#152129,#0e1c24);border:1px solid #ae8551;box-shadow:0 3px 0 #100e0c,inset 0 0 0 2px #081218;padding:4px 2px;font:bold clamp(12px,1vw,18px) var(--serif);white-space:nowrap}
+.plate em{display:block;color:#d3bd8c;font:500 clamp(10px,.86vw,16px) 'Segoe UI',sans-serif}
+.person.chief{width:19%;z-index:2}.chief .plate{background:linear-gradient(#772c20,#461c18);border-color:#f3cb7c}
+.person.me .plate{outline:2px solid #f5d98b;outline-offset:2px}
+.badge{position:absolute;right:0;top:-20px;background:#e5c27a;color:#141a1c;font:bold 11px var(--mono);padding:3px 5px}.mark{right:auto;left:0;background:#523248;color:white}.mark.loyal{background:#276182}.mark.spy{background:#973c33}
+.p0{left:50%;top:52%}.p1{left:73%;top:54%}.p2{left:88%;top:72%}.p3{left:70%;top:94%}.p4{left:30%;top:94%}.p5{left:12%;top:72%}.p6{left:27%;top:54%}
+.deck{display:flex;position:absolute;top:61%;left:50%;transform:translate(-50%,-50%);gap:12px;z-index:2}
+.deck img{height:min(12vh,8vw);box-shadow:-2px 3px #eee0c1,-4px 6px #15181b;object-fit:contain}
+.deck img:first-child{transform:rotate(-7deg)}.deck img:last-child{transform:rotate(6deg)}
+.dock{background:linear-gradient(100deg,#1a292b,#0e191f);border-top:2px solid #9a703e;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px;min-height:91px}
+.dock h3{font-size:clamp(17px,1.35vw,26px);margin-top:4px}.dock>div:first-child{min-width:0}.dock .row{justify-content:flex-end}
+.side{display:flex;flex-direction:column;min-height:0;overflow:hidden;border-left:3px ridge #91724b;background:#101d23}
+.mini{height:31%;position:relative;display:block;border:0;border-bottom:1px solid #8b6c44;padding:9px;background-color:#172d34;background-image:linear-gradient(#dcc4920d 1px,transparent 1px),linear-gradient(90deg,#dcc4920d 1px,transparent 1px);background-size:23px 23px}
+.mini svg{width:100%;height:100%}.mini .expand{position:absolute;right:11px;bottom:8px;font-size:23px;color:var(--gold)}
+.mini .cap{position:absolute;left:12px;top:9px;writing-mode:vertical-rl}.mini:hover svg{filter:brightness(1.19)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;padding:12px 4px;background:#0a151b;box-shadow:none;border:0;font:600 14px var(--mono);color:var(--muted)}.tabs button.on{color:var(--gold);border-bottom:2px solid;background:#192931}
+.feed{flex:1;min-height:0;overflow:auto;padding:0 16px 12px;font-size:14px;overflow-wrap:anywhere;scrollbar-color:#785c39 transparent;scrollbar-width:thin}
+.feed p{padding:8px 0;border-bottom:1px solid #ffffff0c;color:#ebdfc6}.feed strong{font-weight:600;color:var(--gold)}
+.feed h4{font:600 12px var(--mono);color:#bea873;letter-spacing:.08em;text-transform:uppercase;margin:15px 0 4px;display:flex;align-items:center;gap:9px}.feed h4:after{content:'';height:1px;flex:1;background:var(--line)}
+.chat{padding:11px 12px;border-top:1px solid var(--line);display:flex;gap:6px}.chat input{background:#0b1419;border:1px solid #3e4b48;min-width:0;width:100%;padding:9px;font-size:14px}
+dialog,.paper{background:linear-gradient(145deg,#1c3035,#0d1b23);border:1px solid #d6ac63;color:var(--cream);box-shadow:inset 0 0 0 4px #0c161c,inset 0 0 0 5px #635237,0 14px 65px #0008}
+dialog{padding:clamp(21px,3vw,40px);width:min(500px,95vw);max-height:94dvh;overflow:auto;scrollbar-color:#8d7043 #0d1b22}
+dialog::backdrop{background:#020708bd}
+dialog[open]{animation:appear .16s ease-out}dialog.wide{width:min(890px,95vw)}dialog.cards{width:min(990px,97vw)}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.head button{margin-left:auto;padding:0;width:31px;height:31px;font-size:20px;line-height:1;flex:none}
+.actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.setting{display:grid;gap:8px}.setting input{width:100%;margin:3px 0 5px}
+.bigface{width:min(135px,21vh);flex:none}.hero{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.hero h2{font-size:clamp(27px,3vw,50px)}.hero .sprite{background-color:#0b1419}
+.role{font:bold 24px var(--serif)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid button{padding:9px 3px;font-size:14px}.grid button .sprite{width:min(11vh,90px)}
+.grid button em{display:block;font:12px var(--mono)}.grid button.armed{border:2px solid #ffcd71;background:#52422b}
+.cardshelf{display:flex;justify-content:center;gap:min(2vw,22px);align-items:center;flex-wrap:wrap;margin:18px auto}
+.cardshelf img,.eventview img{display:block;width:100%;height:auto;max-height:51vh;object-fit:contain;filter:drop-shadow(0 5px 6px #0008)}
+.card{display:block;max-width:31%;width:27vh;padding:0;border:0;background:none!important;box-shadow:none;position:relative}
+.card:only-child{max-width:75%}.card:disabled{opacity:.6}.card:not(:disabled):hover{outline:2px solid var(--gold);outline-offset:4px;transform:translateY(-4px)}
+.cardshelf.many .card{width:12%;min-width:68px}
+.eventview{display:flex;align-items:center;gap:30px}.eventview img{width:43%;max-height:61vh}
+.eventview p{font-size:17px}.eventview .stack{flex:1}
+.report{font:bold clamp(22px,3vw,46px) var(--serif);text-align:center;color:var(--gold);margin:12px 0}
+.stamp{display:inline-block;color:#ee7654;border:3px double;padding:2px 8px;transform:rotate(-4deg);font:bold 13px var(--mono);text-transform:uppercase;letter-spacing:2px}
+.map{position:absolute;inset:0;z-index:6;background:radial-gradient(ellipse at 35% 50%,#314941,#101f25 72%);padding:14px;display:flex;flex-direction:column;gap:10px}
+.map .body{display:flex;align-items:stretch;gap:12px;flex:1;min-height:0}
+.map svg{width:63%;min-height:0;flex:1;min-width:0}.map svg text{font:bold 11px var(--mono);text-anchor:middle;fill:white;paint-order:stroke;stroke:#142229;stroke-width:2px;pointer-events:none}.map svg g{cursor:pointer}.map svg g:hover polygon,.map svg g:focus polygon{stroke:white;stroke-width:4}
+.chart{width:35%;padding:17px;overflow:auto;font-size:14px}.chart .between{padding:6px 0;border-bottom:1px solid #ffffff17}.chart h3{font-size:21px;margin:12px 0}.chart p{margin:7px 0}
+.legend{font:600 12px var(--mono);gap:13px}.legend b:before{content:'■';color:var(--c);margin-right:4px}
+#dialog.mapdialog{width:min(920px,95vw)}
+@media(max-width:1050px){.top{gap:9px;padding:8px}.round{padding-left:9px}.top .brand{display:none}.game{grid-template-columns:1fr 265px}.person{width:19%}.feed{font-size:13px}.chart{padding:12px;width:41%}.dock{padding:10px;gap:6px}.plate{font-size:11px}.plate em{font-size:10px}}
+@media(max-width:790px){.game{display:flex;flex-direction:column;height:auto}.west{height:max(570px,80vw)}.side{height:620px;border:0}.mini{height:220px}.menu{left:5vw}.title{background-position:60% center}.map{padding:8px}.chart{font-size:13px}.top .small{padding:5px 7px}.row{gap:6px}.eventview{gap:12px}.eventview p{font-size:14px}}
+@media(max-width:540px){.title{background-position:70% center}.menu{left:50%;transform:translate(-50%,-50%);background:#0c1420b8;padding:18px 12px;width:90vw}.menu canvas{max-width:275px;margin:auto}.person{width:23%}.person.chief{width:23%}.p1{left:75%}.p6{left:25%}.p2{left:87%;top:75%}.p5{left:13%;top:75%}.p3,.p4{top:96%}.plate{font:10px var(--mono);white-space:normal}.plate em{font-size:9px}.badge{font-size:9px}.dock .row button{font-size:13px;padding:9px}.dock{min-height:87px}.top{gap:6px}.top .cap{font-size:10px}.top .small{font-size:11px}.map .body{flex-direction:column;overflow:auto}.map svg{width:100%;min-height:315px}.chart{width:100%;overflow:visible}.map h2{font-size:20px}.eventview{display:grid;text-align:center}.eventview img{width:auto;max-height:38vh;margin:auto}.grid button{font-size:12px}.hero{gap:10px}.card{max-width:29%}.menuFoot{margin:0}.edition{bottom:1%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ribbon{position:absolute;right:-7px;bottom:-7px;color:#ffd670;background:#702921;border:1px solid #dfae59;line-height:18px;width:20px;text-align:center}
+.eventview .stamp{justify-self:start;transform:none}
+.mini svg{max-width:84%}
+.scene:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 12%,#ffb5411c,transparent 40%);animation:lamp 7s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.25}45%{opacity:.96}50%{opacity:.78}65%{opacity:.9}}
+@media(min-width:791px) and (max-height:710px){.dock{min-height:72px;padding-block:9px}.top{min-height:53px}.plate{font-size:12px}.plate em{font-size:10px}.person .sprite{max-width:19vh}}
+@media(min-width:1800px){.feed,.chart{font-size:16px}.mini{height:33%}.top{min-height:75px}.dock{min-height:115px}}
+
+@media(max-width:540px){
+ .top{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
+ .top .round{border:none;padding:0}
+ .top .victory{grid-column:1/-1;grid-row:2;width:100%}
+ .top .small{font-size:12px}
+ .game .west{height:max(620px,118vw)}
+ .person .sprite{max-width:20vw}
+ .p0{top:48%}.p1,.p6{top:50%}
+ .p2,.p5{top:77%}
+ .p3,.p4{top:98%}
+ .p2{left:87.5%}.p5{left:12.5%}
+ .plate{font:600 11px 'Segoe UI','Microsoft YaHei',sans-serif}
+ .plate em{font-size:10px}
+ .deck img{height:12vw}
+ .map{gap:5px}.map .body{flex-direction:row;gap:6px;align-items:flex-start;flex-wrap:wrap;align-content:start}
+ .map svg{width:100%;min-height:265px;height:280px;flex-basis:100%}
+ .map .chart{font-size:13px}.map .legend{gap:6px}
+ .map select{max-width:53vw;padding:7px}
+ .map .primary{max-width:39vw;font-size:12px;padding:8px}
+ .map .row.between{flex-wrap:nowrap}.map .row.between select:only-child{max-width:100%}
+ .hero .sprite{max-width:95px}.hero .bigface{width:28%}
+ .dock h3{font-size:15px}
+}
+.teamline{display:flex;justify-content:center;gap:14px;margin:12px auto;text-align:center}
+.teamline>div{width:30%;max-width:120px;font-weight:500;font-size:14px}
+.teamline .sprite{width:92%;margin-bottom:6px}
+.teamline small{font-size:10px;letter-spacing:0}
+.office-candidate{padding:12px 0 6px}
+
+/* Campaign seats and public team ballots */
+.seatChoice{display:flex;align-items:center;text-align:left;gap:18px;padding:13px}
+.seatChoice .sprite{width:25%;margin:0;flex-shrink:0}
+.seatChoice b{font:700 20px var(--serif);color:var(--gold)}
+.seatChoice em{display:block;font:14px/1.45 'Segoe UI',sans-serif;margin-top:6px}
+.teamMark{display:block;width:fit-content;margin:6px auto 0;border:1px solid currentColor;background:#0b151a;padding:2px 6px;font:600 12px var(--mono)}
+.teamMark.loyal{color:#a2dbfa}.teamMark.spy{color:#ff977a}.teamMark.conflict{color:#f1b4e4}
+.voteChip{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-3px);white-space:nowrap;font:700 clamp(12px,1vw,18px) var(--mono);padding:5px 10px;border:2px solid;box-shadow:0 3px 0 #0a1018b0;z-index:5;animation:ballotIn .55s cubic-bezier(.18,1.5,.47,1) both}
+.voteChip.aye{color:#d7ffed;background:#13473c;border-color:#80deb7}
+.voteChip.nay{color:#fff1ce;background:#77251b;border-color:#ff9377}
+@keyframes ballotIn{from{opacity:0;transform:translate(-50%,12px) scale(.65)}to{opacity:1;transform:translate(-50%,-3px) scale(1)}}
+@media(max-width:790px){
+ .voteChip{font-size:11px;padding:3px 5px}
+ .p1 .voteChip,.p6 .voteChip{bottom:105%}
+ .p2 .voteChip,.p5 .voteChip{bottom:87%}
+ .p2 .voteChip{left:58%}.p5 .voteChip{left:42%}
+ .p4 .voteChip,.p3 .voteChip{bottom:94%}
+ .p4 .voteChip{left:78%}.p3 .voteChip{left:22%}
+ .scene{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.voteChip{animation:none}}
+.cabinet .teamMark{display:inline-block;margin:3px 4px;vertical-align:middle;line-height:1.15}
+div.cabinet{line-height:2.15;font-size:15px}
+.inventory{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-bottom:20px}
+.inventory h3{font:600 13px var(--mono);text-transform:uppercase;color:var(--gold);letter-spacing:1.2px;padding-bottom:6px}
+.inventoryItem{display:flex;align-items:center;gap:12px;border-top:1px solid #af8a5050;padding:7px 0;font-family:var(--serif);font-weight:600}
+.inventoryItem img{height:clamp(42px,8vh,78px);box-shadow:2px 2px 7px #0007}
+.inventoryItem strong{margin-left:auto;white-space:nowrap;color:#ffda92;font:600 16px var(--mono)}
+.inventoryItem.empty{opacity:.52;filter:grayscale(1)}
+.dispatch{width:min(550px,91vw,108vh);padding:9px;overflow:hidden;text-align:center;background:linear-gradient(124deg,#223636,#0d1c22);outline:1px solid #947348;outline-offset:-6px}
+.dispatch[open]{animation:unfold .28s ease-out}
+.fieldBand{display:flex;justify-content:space-between;letter-spacing:.14em;font:600 12px var(--mono);text-transform:uppercase;color:#ebca91;padding:11px 16px 14px}
+.fieldMap{position:relative;overflow:hidden;border-block:1px solid #d0aa60a8;background:linear-gradient(90deg,#afc6ae10 1px,transparent 1px),linear-gradient(#afc6ae10 1px,transparent 1px),radial-gradient(#365052,#12242b 74%);background-size:25px 25px,25px 25px,100% 100%}
+.fieldMap svg{display:block;width:100%;aspect-ratio:1.72;animation:pushIn .78s cubic-bezier(.16,.78,.2,1) both}
+.fieldMap .districtCut{filter:drop-shadow(0 3px 2px #130e0b80)}
+.north{position:absolute;right:6%;top:8%;font:13px var(--mono);color:#dbc897}
+.reticle{position:absolute;inset:10% auto auto 50%;transform:translateX(-50%);height:80%;aspect-ratio:1;border:1px dashed #ffe2a586;border-radius:50%;outline:1px solid #ffe2a534;outline-offset:6px;animation:fix .75s ease-out}
+.reticle:before,.reticle:after{content:"";position:absolute;left:-14%;top:50%;height:1px;width:128%;background:linear-gradient(90deg,#ffe2a5 18%,transparent 18% 82%,#ffe2a5 82%)}
+.reticle:after{transform:rotate(90deg)}
+.opName{padding:14px 5px 10px}.opName h2{font-size:clamp(20px,4vw,36px);margin:5px 0}.opName small{font:14px var(--mono);color:var(--gold)}
+.dispatchLine{height:2px;background:var(--gold);animation:runline 1.95s linear both;transform-origin:left}
+@keyframes pushIn{from{transform:scale(.47);opacity:.12}}
+@keyframes fix{from{transform:translateX(-50%) scale(1.9) rotate(-35deg);opacity:0}}
+@keyframes unfold{from{transform:translateY(16px);opacity:0}}
+@keyframes runline{to{transform:scaleX(0)}}
+@media(max-width:1180px){.top .brand{display:none}.top{gap:7px;padding-inline:8px}.top .small{padding-inline:7px}}
+@media(max-width:670px){.inventory{grid-template-columns:1fr;gap:10px}.inventoryItem img{height:46px}.inventoryItem{padding:4px 0}}
+@media(max-width:540px){.top{grid-template-columns:1fr auto auto auto;gap:4px}.top .small{font-size:11px;padding-inline:5px}.top .brand{display:none}.cabinet .teamMark{font-size:11px}.top .round{font-size:12px}}
+@media(max-width:360px){.top .round .cap{display:none}}
+@media(prefers-reduced-motion:reduce){.dispatch[open],.fieldMap svg,.reticle,.dispatchLine{animation:none}}
+
+.weather,.lightShade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene:before{animation:none}
+.lightShade{opacity:0;background:radial-gradient(ellipse 24% 22% at 50% 13%,#130f08e6,transparent),radial-gradient(ellipse 48% 59% at 50% 32%,#080d1c87,transparent)}
+.approvalLayout{display:grid;grid-template-columns:36% minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center}
+.approvalLayout>img{width:100%;max-height:60vh;object-fit:contain;filter:drop-shadow(0 6px 8px #0008)}
+.approvalLayout h3{font-size:clamp(20px,2vw,28px);color:var(--gold);margin-bottom:9px}
+.approvalLayout .red{font:600 14px var(--mono);margin:7px 0 0}
+.approvalLayout .teamline{border-block:1px solid #a883465e;padding:10px 0}
+.approvalLayout .sprite{max-width:min(11vh,94px)}
+.roll{margin:14px 0 10px}
+.roll>div{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:6px;border-bottom:1px solid #b38b5042;padding:4px 6px}
+.roll .rollHead{color:var(--gold);text-transform:uppercase;font:600 12px var(--mono);letter-spacing:.075em;padding-block:9px;background:#091a20}
+.rollRow:nth-child(odd){background:#090d181f}
+.rollRow>span:first-child{display:flex;align-items:center;gap:12px;font-weight:600}
+.rollRow .sprite{width:clamp(36px,6vh,64px);margin:0;flex-shrink:0}
+.rollRow .teamMark{display:inline-block;margin:0}
+.rollRow small{color:#b8b298;font:13px var(--mono)}
+@media(max-width:650px){
+.approvalLayout{display:block}.approvalLayout>img{float:left;width:31%;margin:0 14px 10px 0}
+.approvalLayout .teamline{clear:both;gap:8px;margin-block:9px}
+.approvalLayout .teamline>div{font-size:12px}
+.approvalLayout p{font-size:14px}
+.approvalLayout .actions{margin-top:10px}
+.roll>div{grid-template-columns:1.45fr 1fr 1fr;padding:6px 0;gap:4px;font-size:12px;overflow-wrap:anywhere}
+.rollRow>span:first-child{gap:4px}
+.roll .rollHead,.rollRow .teamMark,.rollRow small{font-size:10px;letter-spacing:0}
+.rollRow .teamMark{padding:3px}
+.rollRow .sprite{width:31px}
+dialog.outcome{padding:18px 12px}
+}
+
+
+.roll.ballots{margin:8px auto 12px}
+.roll.ballots>div{grid-template-columns:1fr auto;padding:6px 10px}
+.slate{margin-block:10px;padding-block:7px;border-block:1px solid #b38b5042}
+@media(max-height:720px){div.slate{line-height:1.6}.ballots>div{padding-block:3px}}
+.network label{display:grid;gap:6px;color:var(--gold);font-weight:600}
+.network input{width:100%;min-width:0;background:#09171b;border:1px solid #796443;color:var(--cream);padding:10px}
+.network .stack{grid-template-columns:minmax(0,1fr)}
+.network .actions{margin-top:8px}
+.network select{max-width:100%}
+.lobbySeats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seatRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:7px 10px;background:#101e23;border-left:2px solid var(--gold);overflow-wrap:anywhere;min-width:0}
+#netTip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:100;background:#371f1a;color:white;padding:10px}
+.plate,.dock h3,.cabinet,.teamline,.grid button,.rollRow{overflow-wrap:anywhere}
+.learnProgress{height:3px;margin-bottom:20px;background:#405157}
+.learnProgress i{display:block;height:100%;background:var(--gold)}
+.briefIntro,.fieldChoices{display:grid;align-items:center;grid-template-columns:26% 1fr;gap:24px}
+.lessonFace{text-align:center;color:var(--gold)}
+.lessonFace .sprite{max-width:142px}
+.training p{line-height:1.55;font-size:16px}
+.briefIntro p+p,.fieldChoices p{margin-top:9px}
+.briefIntro img,.fieldChoices svg{width:100%}
+.fieldChoices{grid-template-columns:1fr 1fr;gap:12px}
+.fieldChoices small,.fieldChoices b{display:block}
+.fieldChoices b{font:700 20px var(--serif);color:var(--gold)}
+.fieldChoices p{font-weight:400;font-size:14px}
+.lesson .actions small{margin-right:auto}
+.lesson .actions{align-items:center}
+@media(max-width:600px){
+.briefIntro{gap:10px}.training p{font-size:14px}
+.fieldChoices button{padding:6px}.fieldChoices b{font-size:16px}
+.lobbySeats{font-size:13px}.seatRow{padding:6px}.lesson .actions{flex-wrap:wrap}
+}
+
+
+.coach{position:relative;background:linear-gradient(110deg,#30291d,#132329);border:1px solid #a58147;color:#fff3d4;padding:10px 15px 13px;font-size:clamp(14px,1.15vw,17px);line-height:1.4;flex:none}
+.coach div{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.coach b{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f2ca79}
+.coach button.small{padding:4px 9px;font-size:12px}
+.coach i{position:absolute;bottom:0;left:0;height:3px;background:#ffd479}
+dialog>.coach{position:sticky;z-index:25;top:0;margin-bottom:14px}
+.practicing #dialog{padding-top:0}
+.practicing #dialog .head{margin-bottom:8px}
+.practicing button.lessonTarget{outline:3px solid #ffd374;outline-offset:2px;box-shadow:0 0 19px #fdbd4366;scroll-margin:140px 0 9px}
+.practicing .map .lessonTarget polygon{fill:#ac4f24;stroke:#fff18c;stroke-width:8;filter:drop-shadow(0 0 8px #ffcf49)}
+.practicing .map g:not(.lessonTarget):has(~.lessonTarget),.practicing .map .lessonTarget~g{opacity:.38}
+.practicing .map .lessonTarget text{font-size:14px}
+.practicing .map .chart{overflow:auto}
+@media(max-width:790px),(max-height:740px){
+ .coach{padding:6px 10px 9px;font-size:14px}
+ .practicing .west{height:max(730px,100dvh)}
+ .practicing .dock{min-height:62px}
+ .practicing #dialog{padding-inline:13px}
+}
+.practicing button[data-do]:not(.lessonTarget):not([data-do="learn-quit"]):not(.person){filter:saturate(.45);opacity:.72}
+.practicing .map:has(.lessonTarget)~.dock{opacity:.5}
+.practicing .coach button{white-space:nowrap}
+.practicing .map:has(.lessonTarget) .chart{scrollbar-width:thin}
+.practicing .map .lessonTarget:focus{outline:none}
+.practicing .map:has(.lessonTarget) .primary:not(.lessonTarget){background:#223136;color:#c8c1ac}
+.practicing .west:has(.map) .dock{display:none}
+.practicing .coach{background-color:#172428}
+</style>
+<link rel="preload" as="image" href="assets/title.png">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dialog" aria-labelledby="heading"></dialog>
+<script>
+﻿const traditional={"继":"繼","决":"決","坏":"壞","图":"圖","挥":"揮","录":"錄","会":"會","动":"動","数":"數","随":"隨","针":"針","记":"記","胜":"勝","点":"點","产":"產","军":"軍","报":"報","达":"達","译":"譯","卫":"衛","风":"風","销":"銷","统":"統","顺":"順","则":"則","题":"題","环":"環","与":"與","货":"貨","庆":"慶","蒋":"蔣","党":"黨","维":"維","兰":"蘭","态":"態","给":"給","获":"獲","邻":"鄰","长":"長","网":"網","确":"確","实":"實","韩":"韓","诚":"誠","争":"爭","项":"項","响":"響","谍":"諜","频":"頻","乐":"樂","费":"費","复":"復","挠":"撓","戏":"戲","吗":"嗎","岛":"島","护":"護","计":"計","赞":"贊","毁":"毀","单":"單","档":"檔","让":"讓","无":"無","际":"際","员":"員","闭":"閉","显":"顯","为":"為","险":"險","头":"頭","领":"領","双":"雙","务":"務","组":"組","仅":"僅","个":"個","续":"續","简":"簡","条":"條","时":"時","阅":"閱","潜":"潛","准":"準","当":"當","东":"東","权":"權","离":"離","内":"內","结":"結","语":"語","线":"線","请":"請","现":"現","湾":"灣","暂":"暫","将":"將","册":"冊","须":"須","弃":"棄","亲":"親","选":"選","电":"電","众":"眾","画":"畫","紧":"緊","况":"況","汇":"匯","纽":"紐","总":"總","盘":"盤","败":"敗","损":"損","过":"過","对":"對","击":"擊","价":"價","预":"預","顶":"頂","边":"邊","苏":"蘇","机":"機","没":"沒","肃":"肅","开":"開","枢":"樞","详":"詳","讨":"討","换":"換","区":"區","论":"論","审":"審","两":"兩","据":"據","战":"戰","盖":"蓋","张":"張","历":"歷","敌":"敵","调":"調","议":"議","虚":"虛","发":"發","关":"關","择":"擇","见":"見","绝":"絕","贪":"貪","国":"國","夺":"奪","胀":"脹","状":"狀","台":"臺","级":"級","设":"設","认":"認","执":"執","来":"來","顾":"顧","围":"圍","职":"職","标":"標","进":"進","变":"變","陆":"陸","恶":"惡","规":"規"};
+</script>
+<script>
+const zones = [
+ {
+  "id": "K01",
+  "name": "Far west",
+  "w": 2,
+  "pts": "282,233 300,285 450,303 456,340 430,422 418,514 340,508 282,512",
+  "x": 350,
+  "y": 387,
+  "adj": [
+   1,
+   3,
+   6,
+   16
+  ]
+ },
+ {
+  "id": "K02",
+  "name": "Northern strip",
+  "w": 1,
+  "pts": "450,303 488,311 515,295 565,290 594,258 615,315 532,337 456,340",
+  "x": 527,
+  "y": 312,
+  "adj": [
+   0,
+   2,
+   16,
+   17
+  ]
+ },
+ {
+  "id": "K03",
+  "name": "Northern hub",
+  "w": 2,
+  "pts": "594,258 590,236 619,236 660,199 678,215 698,317 677,319 675,344 630,340 615,315",
+  "x": 647,
+  "y": 280,
+  "adj": [
+   1,
+   15,
+   17,
+   18
+  ]
+ },
+ {
+  "id": "K04",
+  "name": "West central",
+  "w": 1,
+  "pts": "430,422 539,426 543,460 536,535 449,543 440,519 418,514",
+  "x": 487,
+  "y": 480,
+  "adj": [
+   0,
+   5,
+   6,
+   7,
+   16,
+   17
+  ]
+ },
+ {
+  "id": "K05",
+  "name": "Central salient",
+  "w": 1,
+  "pts": "608,383 636,383 693,397 700,437 662,466 614,454",
+  "x": 652,
+  "y": 421,
+  "adj": [
+   5,
+   17,
+   18,
+   19,
+   21
+  ]
+ },
+ {
+  "id": "K06",
+  "name": "Central plain",
+  "w": 2,
+  "pts": "543,460 614,454 662,466 655,496 667,575 665,606 642,635 598,640 566,649 536,535",
+  "x": 596,
+  "y": 537,
+  "adj": [
+   4,
+   3,
+   7,
+   8,
+   10,
+   11,
+   17,
+   21
+  ]
+ },
+ {
+  "id": "K07",
+  "name": "Western plateau",
+  "w": 2,
+  "pts": "282,512 340,508 418,514 440,519 449,543 434,646 387,640 358,655 346,609 282,583",
+  "x": 372,
+  "y": 576,
+  "adj": [
+   0,
+   3,
+   7,
+   9
+  ]
+ },
+ {
+  "id": "K08",
+  "name": "Inland basin",
+  "w": 2,
+  "pts": "449,543 536,535 566,649 479,661 434,646",
+  "x": 498,
+  "y": 597,
+  "adj": [
+   3,
+   5,
+   6,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "K09",
+  "name": "Eastern port",
+  "w": 2,
+  "pts": "667,575 697,558 751,555 780,550 792,623 706,615 665,606",
+  "x": 732,
+  "y": 588,
+  "adj": [
+   5,
+   11,
+   12,
+   21,
+   22
+  ]
+ },
+ {
+  "id": "K10",
+  "name": "Southwest",
+  "w": 1,
+  "pts": "358,655 387,640 434,646 479,661 455,738 391,751 367,732 331,701",
+  "x": 409,
+  "y": 703,
+  "adj": [
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "id": "K11",
+  "name": "Southern interior",
+  "w": 1,
+  "pts": "479,661 566,649 598,640 547,723 499,741 483,727 455,738",
+  "x": 512,
+  "y": 690,
+  "adj": [
+   7,
+   5,
+   9,
+   11,
+   13
+  ]
+ },
+ {
+  "id": "K12",
+  "name": "Southeast interior",
+  "w": 1,
+  "pts": "598,640 642,635 665,606 706,615 693,679 667,718 608,705 568,712 547,723",
+  "x": 642,
+  "y": 677,
+  "adj": [
+   5,
+   8,
+   10,
+   12,
+   13
+  ]
+ },
+ {
+  "id": "K13",
+  "name": "Southeast coast",
+  "w": 1,
+  "pts": "706,615 792,623 749,696 688,727 667,718 693,679",
+  "x": 727,
+  "y": 660,
+  "adj": [
+   8,
+   11
+  ]
+ },
+ {
+  "id": "K14",
+  "name": "South coast",
+  "w": 1,
+  "pts": "499,741 547,723 568,712 608,705 667,718 656,741 602,762 535,763",
+  "x": 594,
+  "y": 733,
+  "adj": [
+   10,
+   11
+  ]
+ },
+ {
+  "id": "K15",
+  "name": "Taiwan",
+  "w": 1,
+  "pts": "805,699 810,672 830,650 826,693 817,718",
+  "x": 817,
+  "y": 686,
+  "adj": []
+ },
+ {
+  "id": "C01",
+  "name": "Northeast corridor",
+  "w": 2,
+  "pts": "660,199 711,175 743,190 758,230 765,296 719,346 705,346 698,317 678,215",
+  "x": 721,
+  "y": 245,
+  "adj": [
+   2,
+   18,
+   23
+  ]
+ },
+ {
+  "id": "C02",
+  "name": "Western base",
+  "w": 2,
+  "pts": "456,340 532,337 539,426 430,422",
+  "x": 492,
+  "y": 383,
+  "adj": [
+   1,
+   3,
+   0,
+   17
+  ]
+ },
+ {
+  "id": "C03",
+  "name": "Central base",
+  "w": 1,
+  "pts": "532,337 615,315 630,340 636,383 608,383 614,454 543,460 539,426",
+  "x": 574,
+  "y": 387,
+  "adj": [
+   1,
+   2,
+   4,
+   5,
+   3,
+   16,
+   18
+  ]
+ },
+ {
+  "id": "C04",
+  "name": "Northern bend",
+  "w": 1,
+  "pts": "630,340 675,344 677,319 698,317 705,346 693,350 713,377 693,397 636,383",
+  "x": 668,
+  "y": 363,
+  "adj": [
+   2,
+   15,
+   4,
+   17,
+   19
+  ]
+ },
+ {
+  "id": "C05",
+  "name": "Northern peninsula",
+  "w": 1,
+  "pts": "693,397 713,377 739,389 790,378 746,433 728,439 721,439 700,437",
+  "x": 728,
+  "y": 407,
+  "adj": [
+   18,
+   4,
+   20,
+   21
+  ]
+ },
+ {
+  "id": "C06",
+  "name": "Upper coast",
+  "w": 1,
+  "pts": "721,439 728,439 746,433 753,451 779,493 751,501 735,494",
+  "x": 749,
+  "y": 472,
+  "adj": [
+   19,
+   21,
+   22
+  ]
+ },
+ {
+  "id": "C07",
+  "name": "Eastern interior",
+  "w": 1,
+  "pts": "700,437 721,439 735,494 751,501 751,555 697,558 667,575 655,496 662,466",
+  "x": 699,
+  "y": 513,
+  "adj": [
+   19,
+   20,
+   8,
+   5,
+   4,
+   22
+  ]
+ },
+ {
+  "id": "C08",
+  "name": "Lower coast",
+  "w": 1,
+  "pts": "751,501 779,493 803,519 780,550 751,555",
+  "x": 770,
+  "y": 522,
+  "adj": [
+   20,
+   8,
+   21
+  ]
+ },
+ {
+  "id": "S01",
+  "name": "Manchuria",
+  "w": 1,
+  "pts": "711,175 685,149 643,156 650,118 696,111 709,74 697,36 735,11 781,23 817,87 862,90 881,118 931,91 924,158 893,174 906,213 866,256 810,304 770,332 765,296 758,230 743,190",
+  "x": 813,
+  "y": 170,
+  "adj": [
+   15
+  ]
+ }
+];
+const eventArt = ["E01_Intercepted_Orders.png","E02_Behind_the_Lines.png","E03_The_Loyalty_Check.png","E04_The_Supply_Audit.png","E05_American_Airlift.png","E06_Soviet_Withdrawal.png","E07_Hyperinflation.png","E08_CCP_Counterattack.png"];
+</script>
+<script>
+'use strict';
+// Board encoding: occupation 0, KMT 1, CCP 2, contested 3.
+const seats=[0,1,2,3,4,5,6], ids=zones.map((_,i)=>i)
+const sum=a=>a.reduce((s,x)=>s+x,0)
+function groups(a,n){return n?a.flatMap((v,i)=>groups(a.slice(i+1),n-1).map(r=>[v,...r])):[[]]}
+const income=a=>[0,1,2].map(k=>sum(zones.map((z,i)=>a[i]===k?z.w:0))+(k===2?11:0))
+const margin=a=>{const [,l,r]=income(a);return l-r}
+const near=(a,i,k)=>zones[i].adj.some(j=>a[j]===k)
+const surrounded=(a,i,k)=>i!==23&&zones[i].adj.length>0&&zones[i].adj.every(j=>a[j]===k)
+const targets=a=>ids.filter(i=>a[i]===3||a[i]===2&&near(a,i,1))
+const counters=a=>ids.filter(i=>i!==14&&(a[i]===3||a[i]===1)&&near(a,i,2))
+const isolated=a=>ids.filter(i=>(a[i]===3||a[i]===1)&&surrounded(a,i,2))
+function battle(a,i,success,marked=[]){
+ const b=a.slice()
+ if(success)b[i]=a[i]===3?1:3
+ else{
+   if(!surrounded(a,i,1)) b[i]=2
+   for(const j of marked)if(surrounded(a,j,2)&&(a[j]&1))b[j]=2
+ }
+ return b
+}
+function randomSource(seed){
+ let x=seed>>>0
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+}
+function shuffled(a,r){
+ a=a.slice()
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const eventCounts=[2,1,1,2,2,1,4,6], sizes=[3,2,2,3,2,3,0,0]
+const maxBy=(a,f)=>a.reduce((best,v)=>f(v)>f(best)?v:best)
+const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n))
+
+// Each officer's model contains only possible deals consistent with that seat's observations.
+// No model can read the referee's deck, another officer's submissions or their memory.
+class Observer {
+ constructor(me,chiang,role,known,rand){
+  this.me=me; this.role=role;this.rand=rand
+  this.worlds=groups(seats.filter(i=>i!==chiang),3).flatMap(red=>red.map(s=>({red,s,w:1})))
+    .filter(w=>(w.s===me?2:w.red.includes(me)?1:0)===role&&(!known||w.s===known.s&&w.red.every(i=>known.red.includes(i))))
+  this.votes=[];this.preview=null;this.knownSleeper=known?.s
+ }
+ update(f){
+  const a=this.worlds.map(w=>({...w,w:w.w*f(w)})).filter(w=>w.w>0),n=sum(a.map(w=>w.w))
+  if(n)this.worlds=a.map(w=>({...w,w:w.w/n}))
+ }
+ chance(f){return sum(this.worlds.map(w=>w.w*Number(f(w))))/sum(this.worlds.map(w=>w.w))}
+ red(i){return this.chance(w=>w.red.includes(i))}
+ sleeper(i){return this.chance(w=>w.s===i)}
+ choose(a,f){return maxBy(shuffled(a,this.rand),f)}
+ teamQuality(team){return this.chance(w=>Math.pow(.26,team.filter(i=>w.red.includes(i)).length))}
+ team(teams){
+   return this.choose(teams,t=>this.role?sum(t.map(i=>this.red(i)*.12-this.sleeper(i)*.18))-this.teamQuality(t):this.teamQuality(t))
+ }
+ rosterValue(r,events){
+   const attack=this.chance(w=>[.76,.32,.09][r.slice(1,3).filter(i=>w.red.includes(i)).length])
+   const loyal=attack*6-this.red(r[3])*1.1-sum([4,5,6].map((n,j)=>this.red(r[n])*(events[j*2]+events[j*2+1])*.25))
+   return this.role?-loyal:loyal
+ }
+ roster(g,events){
+   const available=seats.filter(i=>i!==g)
+   // Evaluate commander pairs jointly and assign other seats by remaining department value.
+   let options=groups(available,2).map(pair=>{
+    const order=shuffled(available.filter(i=>!pair.includes(i)),this.rand)
+     .sort((a,b)=>(this.red(a)-this.red(b))*(this.role?-1:1))
+    const slots=[3,4,5,6],weight=n=>n===3?4:events[(n-4)*2]+events[(n-4)*2+1]
+    const result=[g,...shuffled(pair,this.rand)]
+    for(const n of slots.sort((a,b)=>weight(b)-weight(a)))result[n]=order.shift()
+    return result
+   })
+   return this.choose(options,r=>this.rosterValue(r,events))
+ }
+ target(a,kind,marked,roster,v){
+   const p=this.preview?.length===3?this.chance(w=>Number(sum(this.preview)>roster.slice(1,3).filter(i=>w.red.includes(i)).length)):
+     this.chance(w=>[.75,.32,.10][roster.slice(1,3).filter(i=>w.red.includes(i)).length])
+   const strength=(b,penalty)=>{
+     let change=margin(b)-penalty
+     let strategic=sum(ids.map(j=>b[j]===3&&surrounded(b,j,1)?.56:0))-.7*isolated(b).length+.07*targets(b).length
+     return change+strategic+(v+change>=15?20:v+change<=-15?-20:0)
+   }
+   return this.choose(kind==='counter'?counters(a):targets(a),i=>{
+     const b=battle(a,i,true)
+     let value
+     if(kind==='counter'){b[i]=a[i]===1?3:2; value=strength(b,0)}
+     else {
+       const up=strength(b,0)+(kind==='attack'?.55*(1-2*this.red(roster[3])):0)
+       value=kind==='orders'?up:p*up+(1-p)*strength(battle(a,i,false,marked),1)
+     }
+     return this.role?-value:value
+   })
+ }
+ observeBattle(pair,counts,success){
+   const [x,y]=counts,[a,b]=pair
+   this.update(w=>{
+     const first=w.red.includes(a),second=w.red.includes(b)
+     if(!first&&((!x&&success)||(x===3&&!success)))return 0
+     if(!second&&!!y!==success)return 0
+     if(!first&&!second&&(x<y||x-y>1||!success&&x))return 0
+     const prob=[.76,.34,.18][Number(first)+Number(second)]
+     return success?prob:1-prob
+   })
+ }
+ observeMission(t,n,own){
+   // A ballot for a sabotaged team is weak evidence, never proof.
+   const supporters=(this.votes.at(-1)||[]).filter(([i,y])=>y&&i!==this.me).map(([i])=>i)
+   this.update(w=>{
+     let available=t.filter(i=>i!==this.me&&w.red.includes(i)).length
+     const need=n-own
+     if(need>available)return 0
+     const signal=n&&this.missionBallot ? 1+.045*supporters.filter(i=>w.red.includes(i)).length : 1
+     return signal*groups(Array.from({length:available}),need).length*.66**need*.34**(available-need)
+   })
+ }
+}
+const missionCost=(teamSize,sabotages)=>sabotages>0?teamSize:0
+const roundMovement=s=>margin(s.map)-s.loss-s.missionLoss
+function* campaign(seed,s,preferred=-1,net=null){
+ const rng=net?.rng||randomSource(seed),mix=a=>shuffled(a,rng),fill=(n,v)=>Array(n).fill(v)
+ const deal=net?net.deal.slice():mix(seats)
+ // Slot 0 is Chiang. Either deal the human a uniform non-Chiang slot or use the specified slot.
+ if(preferred==='officer')preferred=1+Math.floor(rng()*6)
+ if(preferred>=0){let k=deal.indexOf(0);[deal[k],deal[preferred]]=[deal[preferred],deal[k]]}
+ const chiang=deal[0],red=deal.slice(4),sleeper=deal[6]
+ const role=i=>i===sleeper?2:red.includes(i)?1:0
+ const bot=seats.map(i=>new Observer(i,chiang,role(i),role(i)===1?{s:sleeper,red}:null,randomSource(seed+i*673+113)))
+ let deck=mix([...fill(6,1),...fill(11,0)]),discard=[],destroyed=[]
+ let events=mix(eventCounts.flatMap((n,i)=>fill(n,i))),recurring=[],counts=eventCounts.slice()
+ Object.assign(s,{round:1,v:0,loss:0,missionLoss:0,marked:[],map:ids.map(i=>i<15?1:i===17?3:i<23?2:0),used:[],chiang,
+   roster:[chiang],role:role(0),allies:role(0)===1?red.map(i=>[i,role(i)]):[],log:[],phase:'setup',event:null,over:false,counts})
+ const log=(key,...args)=>s.log.push({key,args,r:s.round})
+ const ask=(key,options=[],extra={})=>({key,options,...extra})
+ const pick=(key,list,extra)=>ask(key,list,extra)
+ const person=i=>net?net.humans.includes(i):i===0
+ const direct=(i,key,options=[],extra={})=>ask(key,options,net?{...extra,actors:[i]}:extra)
+ const privateLog=(i,key,...args)=>{log(key,...args);if(net)s.log.at(-1).owner=i}
+ const poll=(key,extra,list=seats)=>pick(key,[1,0],net?{...extra,actors:list.filter(person),multiple:true}:extra)
+ const refill=()=>{if(deck.length<3){deck.push(...mix(discard));discard=[]}}
+ const clearViews=()=>bot.forEach(b=>b.preview=null)
+ const stats=()=>{s.draw=deck.length;s.discards=discard.length;s.destroyed=destroyed.length;s.remaining=events.length}
+ const end=(winner,reason)=>{s.over=true;s.winner=winner;s.identities=seats.map(role);s.phase='end';log(reason);return ask('end')}
+ function* frontlineLogistics(i){
+  const d=s.roster[3]
+  refill();stats()
+  const top=deck.slice(0,3)
+  log('logisticsReview',i,d)
+  if(deck.length+discard.length===3){
+   bot[d].preview=top
+   if(person(d)){privateLog(d,'privateCards',top);yield direct(d,'floor',[],{cards:top})}
+   return
+  }
+  const options=[0,1,2].filter(k=>role(d)||!top[k]||!top.includes(0))
+  const k=person(d)?yield direct(d,'destroy',options,{cards:top}):bot[d].choose(options,j=>role(d)?top[j]:-top[j])
+  const removed=deck.splice(k,1)[0]
+  const returned=top.filter((_,j)=>j!==k)
+  destroyed.push(removed);deck=mix(deck);clearViews()
+  if(person(d))privateLog(d,'privateDestroy',removed,returned)
+  log('destroyed',d);stats()
+ }
+ function vote(voters,ai,human,weight=1){
+  const ballots=voters.map(i=>[i,person(i)?!!(net?human[i]:human):!!ai(i)])
+  const n=sum(ballots.map(([i,y])=>y?(i===s.roster[0]?weight:1):0))
+  bot.forEach(b=>b.votes.push(ballots))
+  log('ballots',ballots,n)
+  return n
+ }
+ function* challengeWindow(team=null,last=false){
+   s.phase='challenge'
+   const cabinet=!team,g=s.roster[0],context={cabinet,team}
+   const quality=o=>cabinet?o.teamQuality(s.roster.slice(1,3)):o.teamQuality(team)
+   for(let k=1;k<7;k++){
+     const c=(g+k)%7
+     if(s.used.includes(c))continue
+     const o=bot[c]
+     const challenge=person(c)?yield direct(c,'challenge',[1,0],context):
+       role(c)===2?(last||s.v+margin(s.map)>8||o.rand()<.68):
+       role(c)===1?(s.used.includes(o.knownSleeper)&&o.red(g)===0&&o.rand()<.53):
+       (o.red(g)>.68||quality(o)<.08&&o.rand()<.22)
+     if(!challenge){log('passed',c);continue}
+     s.used.push(c);log('challenger',c)
+     const voters=seats.filter(i=>i!==g&&i!==c)
+     const ballot={...context,challenger:c,incumbent:g}
+     let choice=null
+     if(net&&voters.some(person))choice=yield poll('leadVote',ballot,voters)
+     else if(!net&&voters.includes(0))choice=yield pick('leadVote',[1,0],ballot)
+     else yield ask('challengeNotice',[],ballot)
+     const yes=vote(voters,i=>{
+       const b=bot[i]
+       if(b.role===1)return b.knownSleeper===c||b.red(c)===1&&b.red(g)===0
+       if(role(i)===2)return b.red(c)>b.red(g)
+       return b.red(c)+b.sleeper(c)*.8<b.red(g)+.26*(1-quality(b))+b.rand()*.22
+     },choice)
+     const ok=yes>=3,instant=ok&&role(c)===2
+     if(ok){
+       s.roster=s.roster.map(p=>p===c?g:p===g?c:p)
+       if(!instant)bot.forEach(o=>o.update(w=>w.s!==c))
+       log(cabinet||instant?'commandChange':'newLeader',c,g)
+     }else log('blocked',c)
+     
+     yield ask('challengeResult',[],{...ballot,yes,passed:ok,ballots:bot[0].votes.at(-1),instant})
+     if(instant)end(1,'sleeperWin')
+     return ok
+   }
+   return false
+ }
+ stats();log('leader',chiang)
+ yield ask('identity')
+ while(!s.over){
+   s.loss=0;s.missionLoss=0
+   s.phase='roster';s.event=null;s.target=null;s.team=null;s.reject=0
+   const incumbent=s.roster[0]
+   let previous=null
+   // Each observer evaluates the same seven names using only their own information.
+   const ideals=new Map()
+   function ideal(i){
+     if(!ideals.has(i))ideals.set(i,bot[i].roster(incumbent,counts))
+     return ideals.get(i)
+   }
+   for(let attempt=1;attempt<=3;attempt++){
+     const initial=s.round===1,forced=attempt===3
+     let proposed
+     if(person(incumbent)){
+       const suggested=initial?[incumbent,...mix(seats.filter(i=>i!==incumbent))]:(previous||s.roster).slice()
+       proposed=(yield direct(incumbent,'roster',[],{suggested,optional:!initial,attempt,forced}))??s.roster
+     }else{
+       const o=bot[incumbent],plan=ideal(incumbent)
+       proposed=initial||o.rosterValue(plan,counts)>o.rosterValue(s.roster,counts)+.12?plan:s.roster
+       if(attempt===2){
+         // Offer a compromise when a close alternative exists, otherwise resubmit.
+         const candidates=[proposed,s.roster]
+         for(let i=1;i<6;i++)for(let j=i+1;j<7;j++){
+           const alt=proposed.slice();[alt[i],alt[j]]=[alt[j],alt[i]]
+           if(alt.some((p,k)=>p!==previous[k]))candidates.push(alt)
+         }
+         proposed=o.choose(candidates,a=>o.rosterValue(a,counts)+(a.some((p,k)=>p!==previous[k])?.18:0))
+       }
+     }
+     if(!Array.isArray(proposed)||proposed.length!==7||proposed[0]!==incumbent||!seats.every(i=>proposed.includes(i)))throw Error('Invalid cabinet')
+     proposed=proposed.slice()
+     if(forced){
+       s.roster=proposed;log('forcedCabinet',proposed)
+       yield ask('forcedCabinet',[],{proposed})
+       yield* challengeWindow()
+       if(s.over)return yield ask('end')
+       break
+     }
+     if(!initial){
+       log('proposed',proposed)
+       const val=yield poll('rosterVote',{proposed,attempt})
+       const yes=vote(seats,i=>{
+         const o=bot[i],value=o.rosterValue(proposed,counts)
+         const gap=o.rosterValue(ideal(i),counts)-value
+         const gain=value-o.rosterValue(s.roster,counts)
+         const tolerance=.35+.8*o.rand()+(attempt===2?.28:0)
+         if(o.role===2&&attempt===2&&!s.used.includes(i))return false
+         return gain>=-.32&& (gain>.22||gap<=tolerance)
+       },val)
+       const passed=yes>=4
+       log(passed?'approved':'rejected')
+       if(!passed){previous=proposed;s.reject++}
+       if(passed)s.roster=proposed
+       yield ask('cabinetReveal',[],{proposed,attempt,ballots:bot[0].votes.at(-1),yes,passed})
+       if(!passed)continue
+     }
+     s.roster=proposed;log('appointed',s.roster.slice())
+     break
+   }
+   s.reject=0
+   const g=s.roster[0],humanLeader=person(g)
+
+   const [leader,first,second,logistics,military,internal,foreign]=s.roster
+   s.phase='attack'
+   stats()
+   let record=null
+   if(targets(s.map).length){
+     const i=humanLeader?yield direct(g,'attack',targets(s.map)):bot[g].target(s.map,'attack',s.marked,s.roster,s.v)
+     s.target=i;log('attackAt',g,i)
+     if(!humanLeader||net)yield ask('ordersIn',[],{region:i})
+     refill()
+     const hand=deck.splice(0,3)
+     const urgent=s.marked.length>0||s.v+margin(s.map)+zones[i].w>=15
+     const take=function*(who,cards,key){
+       const opts=cards.map((_,j)=>j).filter(j=>role(who)||!cards[j]||sum(cards)>1)
+       if(person(who))return yield direct(who,key,opts,{cards:cards.slice()})
+       const obstruct=role(who)&&(urgent||bot[who].rand()<(role(who)===2?.63:.84))
+       return bot[who].choose(opts,j=>obstruct?cards[j]:-cards[j])
+     }
+     const pair=hand.slice(),a=pair.splice(yield* take(first,hand,'first'),1)[0]
+     const left=pair.slice(),b=left.splice(yield* take(second,pair,'second'),1)[0]
+     const card=left[0],success=!!card
+     record=mix([a,b]);discard.push(a,b,card)
+     if(sum(pair)&&!success)bot[first].update(w=>w.red.includes(second))
+     for(const observer of bot){
+       if(observer.preview?.length===3&&sum(observer.preview)&&!success)observer.update(w=>w.red.includes(first)||w.red.includes(second))
+     }
+     clearViews()
+     const prev=s.map
+     s.map=battle(prev,i,success,s.marked)
+     s.loss=success?0:1
+     log('result',i,card,s.map[i])
+     if(!success&&s.marked.length)log('surrender',s.marked.slice())
+     s.marked=[];stats()
+     yield ask('result',[],{cards:[card],region:i})
+     if(success)yield* frontlineLogistics(i)
+     const declare=function*(who,cards){
+       const n=sum(cards)
+       if(person(who))return yield direct(who,'declare',role(who)?Array.from({length:cards.length+1},(_,j)=>j):[n],{count:n})
+       return role(who)&&!success?0:n
+     }
+     const claims=[yield* declare(first,hand),yield* declare(second,pair)]
+     log('claims',first,claims[0],second,claims[1])
+     bot.forEach(o=>o.observeBattle([first,second],claims,success))
+     if(person(first))privateLog(first,'privateCards',hand)
+     if(person(second))privateLog(second,'privateCards',pair)
+   } else {s.marked=[];log('skipped')}
+   s.phase='event'
+   if(!events.length){events=mix(recurring);recurring=[];counts=eventCounts.map((_,i)=>events.filter(n=>n===i).length);s.counts=counts}
+   const e=events.shift();counts[e]--;s.event=e;stats()
+   log('drawEvent',e)
+   const last=e<6&&sum(counts.slice(0,6))===0
+   if(last)log('last')
+   yield ask('event',[],{event:e,last})
+   if(e>=6){
+     recurring.push(e)
+     if(e===6){deck=mix([...deck,0,0]);clearViews();log('inflate')}
+     else if(counters(s.map).length){
+       const i=humanLeader?yield direct(g,'counter',counters(s.map)):bot[g].target(s.map,'counter',s.marked,s.roster,s.v)
+       s.map[i]=s.map[i]===1?3:2;log('countered',i,s.map[i])
+     }else log('noTarget')
+   }else{
+     const d=[military,internal,foreign][Math.floor(e/2)]
+     s.phase='mission'
+     let team,passed=false,cancel=false,previous
+     const all=groups(seats.filter(i=>i!==g&&i!==d),sizes[e]-1).map(t=>[d,...t])
+     for(let j=0;j<3;j++){
+       const proposer=j===2?g:d
+       const teams=all.filter(t=>j!==1||t.some(p=>!previous.includes(p)))
+       team=!person(proposer)?bot[proposer].team(teams):yield direct(proposer,j===2?'emergency':'nominate',teams,{director:d})
+       s.team=team
+       log(j===2?'emergencyTeam':'team',proposer,team)
+       if(j===2)break
+       const ballot=yield poll('teamVote',{team})
+       const yes=vote(seats,i=>{
+         const o=bot[i],p=o.teamQuality(team)
+         if(o.role===2&&j===1&&!s.used.includes(i))return false
+         if(o.role===1&&o.red(g)===1&&!s.used.includes(o.knownSleeper))return false
+         if(o.role)return (p<.8&&o.rand()<.84)||team.includes(i)
+         return p+(team.includes(i)?.15:0)+.15*(j===1&&o.red(g)<.35)+o.rand()*.33>(team.length===3?.42:.53)
+       },ballot,2)
+       passed=yes>=5;log(passed?'approved':'rejected')
+       // Freeze the public result before any subsequent nomination or secret action.
+       yield ask('voteReveal',[],{ballots:bot[0].votes.at(-1),yes,passed})
+       if(passed)break
+       previous=team;s.reject++
+     }
+     if(!passed){
+       cancel=yield* challengeWindow(team,last)
+       if(s.over)return yield ask('end')
+       if(cancel){events=mix([...events,e]);counts[e]++}
+     }
+     if(!cancel){
+       s.phase='execute'
+       const mine=net?(team.some(person)?yield pick('commit',[0,1],{team,actors:team.filter(person),multiple:true}):{}):team.includes(0)?yield pick('commit',role(0)?[0,1]:[0],{team}):0
+       const submitted=team.map(i=>{
+         if(person(i))return net?mine[i]:mine
+         if(!role(i))return 0
+         const o=bot[i]
+         const pivotal=e===0||e===5||s.v+margin(s.map)>=12
+         const other=role(i)===1&&team.some(j=>i!==j&&o.red(j)===1)
+         return Number(o.rand()<(pivotal?.98:role(i)===2?.42:.74)*(other?.66:1))
+       })
+       const n=sum(submitted)
+       for(const o of bot){o.missionBallot=passed;o.observeMission(team,n,submitted[team.indexOf(o.me)]||0)}
+       s.missionLoss=missionCost(team.length,n)
+       log('missionResult',team.length-n,n,s.missionLoss)
+       yield ask('missionResult',[],{team,n})
+       if(!n&&e===0){
+         if(targets(s.map).length){
+           const i=!person(d)?bot[d].target(s.map,'orders',[],s.roster,s.v):yield direct(d,'orders',targets(s.map))
+           s.map=battle(s.map,i,true);log('advanced',i,s.map[i])
+           
+         }else log('noTarget')
+       }
+       if(!n&&e===1){
+         refill();bot[d].preview=deck.slice(0,3)
+         if(person(d)){privateLog(d,'privateCards',bot[d].preview);yield direct(d,'recon',[],{cards:bot[d].preview})}
+       }
+       if(!n&&e===2){
+         const list=seats.filter(i=>i!==chiang&&i!==d)
+         const i=!person(d)?bot[d].choose(list,j=>(1-Math.abs(.5-bot[d].red(j)))*(s.roster.indexOf(j)<3?1.3:1)):yield direct(d,'investigate',list)
+         log('check',d,i)
+         const result=Number(role(i)===1)
+         bot[d].update(w=>Number(w.red.includes(i)&&w.s!==i)===result)
+         let claim
+         if(person(d)){
+           privateLog(d,'privateCheck',i,result)
+           claim=yield direct(d,'finding',role(d)?[-1,0,1]:[-1,result],{player:i,result})
+         }else claim=role(d)&&bot[d].rand()<.47?1-result:result
+         if(claim!==-1){
+           log('reported',d,i,claim)
+           for(const o of bot)if(o.me!==d)o.update(w=>w.red.includes(d)?.52:Number(w.red.includes(i)&&w.s!==i)===claim?1:0)
+         }else log('withheld',d)
+       }
+       if(!n&&e===3){
+         const lists=[record,destroyed.slice()],options=[0,1].filter(i=>lists[i]?.length)
+         if(!options.length)log('noRecord')
+         else{
+           const k=!person(d)?options[0]:yield direct(d,'audit',options)
+           log('auditChoice',d,k)
+           const cards=lists[k]
+           if(!k&&sum(cards)&&s.loss)bot[d].update(w=>w.red.includes(first)||w.red.includes(second))
+           let reported=sum(cards)
+           if(person(d)){
+             privateLog(d,'privateCards',cards)
+             reported=yield direct(d,'auditReport',role(d)?[-1,...cards.map((_,i)=>i),cards.length]:[-1,reported],{cards})
+           }else if(role(d)&&bot[d].rand()<.5)reported=0
+           if(reported<0)log('withheld',d)
+           else{
+             log('auditSays',d,reported,cards.length-reported)
+             if(!k&&reported&&s.loss)for(const o of bot)if(o.me!==d)o.update(w=>w.red.includes(d)?.55:w.red.includes(first)||w.red.includes(second)?1:0)
+           }
+         }
+       }
+       if(!n&&e===4){deck=mix([...deck,1]);clearViews();log('aid')}
+       if(e===5){s.map[23]=n?2:1;log('manchuria',s.map[23])}
+     }
+   }
+   s.phase='score';s.reject=0;s.team=null;stats()
+   const change=roundMovement(s)
+   s.v+=change
+   log('score',change,s.v)
+   if(Math.abs(s.v)>=15)return yield end(Number(s.v<0),'warEnd')
+   s.marked=isolated(s.map)
+   if(s.marked.length)log('warning',s.marked.slice())
+   yield ask('score',[],{change})
+   s.round++
+ }
+}
+
+</script>
+<script>
+'use strict'
+const strings={
+ chooseSeat:'Choose your starting seat|选择开局席位|選擇開局席位',
+ asChiang:'Play as Chiang Kai-shek|扮演蒋介石|扮演蔣介石',
+ officerSeat:'Play as another officer|扮演其他军官|扮演其他軍官',
+ chiangInfo:'Lead the council as the publicly confirmed KMT loyalist.|出任委员长，国民党忠诚派身份公开。|出任委員長，國民黨忠誠派身分公開。',
+ officerInfo:'Draw one of six hidden identities. Chiang is AI-controlled.|随机抽取其余六个身份之一，由电脑扮演蒋介石。|隨機抽取其餘六個身分之一，由電腦扮演蔣介石。',
+ missionLoss:'Mission penalty|任务失败扣分|任務失敗扣分',
+ missionRisk:'If sabotaged|若任务遭破坏|若任務遭破壞',
+ voteReveal:'Team vote|小组表决|小組表決',
+ forVote:'For|赞成|贊成',
+ againstVote:'Against|反对|反對',
+rulesVersion:'Active rule · v0.12|现行规则 · v0.12',meeting:'Mission member|任务成员',single:'Single player|单人游戏|單人遊戲',multi:'Multiplayer|多人游戏|多人遊戲',settings:'Options|选项',tutorial:'Tutorial|新手教程',resume:'Resume campaign|继续战局',newGame:'New campaign|新战局|新戰局',later:'Coming later|敬请期待',lang:'Language|语言',music:'Music|音乐音量|音樂音量',ambient:'Background sound|环境音量',done:'Done|完成',close:'Close|关闭',confirm:'Confirm|确认',return:'Return to title|返回标题',menu:'Menu|菜单',restart:'Replace your saved campaign?|要覆盖已保存的战局吗？',start:'Begin|开始',back:'Back|返回',next:'Continue|继续',yes:'Yes|赞成',no:'No|反对',you:'You|你',round:'Round|回合',track:'Victory track|胜利分数',field:'Front map|战区地图',record:'Command log|会议记录',notes:'Private file|私人档案',private:'Private|机密',leader:'Generalissimo|委员长',setup:'Briefing|简报',roster:'Assign offices|任命官员',attack:'Choose an offensive|选择进攻目标',event:'Historical event|历史事件',mission:'Mission team|任务小组',challenge:'Challenge for command?|发起不信任投票？',execute:'Secret mission|秘密任务',score:'Round report|回合结算',end:'Final report|战局结束',board:'Campaign map|战局地图',details:'Inspect map|查看详情',hide:'Return to table|回到会议桌',kmt:'KMT|国民党',ccp:'CCP|共产党',soviet:'Soviet occupation|苏军占领',contested:'Contested|争夺中',support:'Public support|民众支持',income:'Income|每回合收益',projection:'Projected change|预计变动',value:'Region value|地区价值',control:'Control|控制方',neighbours:'Land borders|陆地邻接',none:'None|无',danger:'Surrender risk|投降风险',safe:'Encirclement protection|包围保护',unavailable:'Unavailable|不可用',target:'Attack|进攻',enemy:'Counterattack|反攻',active:'Eligible|可选',marker:'Private assessment|私人标记',loyal:'Loyalist|忠诚派',spy:'Infiltrator|地下党',conflict:'In conflict|存疑',clear:'Clear mark|清除标记',sleeper:'Sleeper|潜伏者',office:'Office|职务',unused:'Challenge available|可发起挑战',spent:'Challenge spent|挑战机会已用',markHint:'Select a portrait to leave a private mark.|点击头像设置私人标记。',order:'Clockwise seat|顺时针座次',chat:'Send|发送',say:'Address the council…|公开发言…',silent:'Discussion paused|暂停讨论',identity:'Your secret allegiance|你的秘密身份',identityBtn:'Open dossier|查看档案',file:'Personnel file|人事档案',allies:'Known allies|已知同伴',aimL:'Reach +15 VP. Protect the command, preserve Breakthroughs and always support missions. Report truthfully.|达到 +15 分。保卫指挥部，保留突破牌，任务必须支持，据实汇报。',aimC:'Reach −15 VP or elect the Sleeper. You may bluff, obstruct an attack or sabotage a mission.|达到 −15 分或让潜伏者当选委员长。可虚报、阻挠进攻或破坏任务。',aimS:'Win for the CCP at −15 VP or take command yourself. You appear loyal in investigations. Your allies are unknown.|达到 −15 分或亲自夺取指挥权即为中共获胜。调查时显示为国民党，你不知道其他同伴。',chiang:'Chiang starts publicly loyal.|初任委员长的忠诚身份公开。',assign:'Select two officers to swap their posts.|依次选择两名军官交换职务。',keep:'Keep roster|维持原职',rosterVote:'Approve this cabinet?|批准新任命？',four:'Four of seven votes required.|七票中需四票通过。',ordersIn:'Offensive ordered|已下达进攻命令',first:'Discard one of three|三张中弃一张',second:'Discard one of two|两张中弃一张',firstHelp:'The second commander receives the two remaining cards.|剩余两张将交给第二指挥官。',secondHelp:'The remaining card determines the battle.|剩下的牌决定战斗结果。',destroy:'Destroy one card|永久销毁一张牌',destroyHelp:'Burn one card. The other two return to the draw pile, then the entire draw pile is shuffled.|销毁一张牌，其余两张放回抽牌堆，然后将整个抽牌堆洗匀。|銷毀一張牌，其餘兩張放回抽牌堆，然後將整個抽牌堆洗勻。',floor:'Inspection only • three active cards|仅查看 · 只剩三张有效牌',result:'Battle report|战报',declare:'Declare Breakthroughs seen|申报所见突破牌数',seen:'You saw|实际看到',blind:'Both counts will be revealed together.|双方同时公布申报数。',break:'Breakthrough|突破',fail:'Setback|失利',destroyed:'One logistics card destroyed|已销毁一张后勤牌',logisticsReview:'Frontline logistics review|前线后勤审查|前線後勤審查',counter:'Choose a loss|指定反攻地区',orders:'Choose a free advance|指定免费推进地区',nominate:'Nominate a team|提名任务小组',emergency:'Issue emergency orders|发布紧急任命',teamVote:'Approve the team?|批准任务小组？',five:'5 of 8 required. The Generalissimo votes twice.|需八票中五票通过，委员长一票计两票。',leadVote:'Replace the Generalissimo?|更换委员长？',three:'3 of 5 required. A victorious Sleeper wins immediately.|需五票中三票通过。潜伏者当选即获胜。',pass:'Pass|放弃本次',challengeBtn:'Challenge|挑战',warn:'One attempt per game. Winning cancels this event. Losing locks the emergency team.|全局仅可挑战一次。成功则取消本事件，失败则执行紧急小组。',commit:'Submit a secret card|秘密出牌',assist:'Support|支持',sabotage:'Sabotage|破坏',secret:'Only anonymous totals will be shown.|只公布匿名汇总结果。',missionResult:'Mission report|任务报告',success:'Mission succeeded|任务成功',failure:'Mission failed|任务失败',investigate:'Select an officer to investigate|选择调查对象',finding:'Allegiance finding|身份调查结果',report:'Report|汇报',withhold:'Withhold|保密',mask:'The Sleeper also reads KMT.|潜伏者也显示为国民党。',recon:'Next three war cards|接下来的三张战牌',audit:'Choose an archive|选择审查档案',front:'Frontline discards|前线弃牌',archive:'Destruction archive|销毁档案',auditReport:'Audit findings|审查结果',publish:'Report Breakthrough count|汇报突破牌数',closeMap:'Close map|关闭地图',region:'District|战区',points:'VP|分',draw:'Draw pile|牌堆',discards:'Discards|弃牌',removed:'Destroyed|已销毁',last:'Last remaining mission|最后一次任务机会',approved:'Motion approved|表决通过',rejected:'Motion rejected|表决未通过',retained:'Offices retained|维持原职',appointed:'Offices assigned|完成任命',proposed:'Proposed cabinet|提名名单',ballots:'Votes|表决',claims:'Breakthrough declarations|突破牌申报',surrender:'Surrendered|投降',skipped:'No legal attack. Offensive skipped.|无合法目标，跳过进攻。',noTarget:'No eligible region.|没有符合条件的地区。',noRecord:'No evidence available.|无可用记录。',team:'Proposed team|提名小组',emergencyTeam:'Emergency team|紧急小组',passed:'Passed|放弃挑战',challenger:'Challenger|挑战者',blocked:'Challenge defeated|挑战失败',newLeader:'Command changed. Event returned.|指挥权更替，事件洗回牌堆。',withheld:'Report withheld|未公开报告',reported:'Reported finding|公开报告',auditSays:'Audit claim|审查报告',check:'Investigation|调查',inflate:'Two Setbacks added|加入两张失利牌',aid:'One Breakthrough added|加入一张突破牌',privateCards:'Cards observed|查阅记录',privateDestroy:'Burned / shuffled back|已销毁 / 已洗回|已銷毀 / 已洗回',privateCheck:'Private finding|秘密结果',sleeperWin:'The Sleeper seized command.|潜伏者夺取指挥权。',warEnd:'Victory threshold reached.|达到胜利分数。',win:'Victory|胜利',lose:'Defeat|失败',war:'War cards|战牌',phase:'Current order|当前命令',pick:'Select|选择',resolve:'Resolve|执行',proceed:'Proceed|执行',read:'View|查看',mapHelp:'Select a region for borders and combat status.|点击地区查看邻接与战况。',threshold:'First to ±15 wins|达到 ±15 分获胜',china:'China • Late 1945|中国 · 1945 年末',home:'Title screen|标题画面',saving:'Progress saved locally|进度已保存在本机',noSave:'Local saving unavailable|本机无法保存',review:'Review table|战后复盘',victor:'Winner|胜方',status:'Status|状态',view:'View orders|查看命令',inspect:'Inspect|查看',rank:'Command|指挥部',protect:'Taiwan is protected.|台湾不可失守。',immune:'Exempt from encirclement and surrender.|不受包围与孤军投降规则影响。',supplies:'Logistics|后勤',locked:'Locked|未开放',open:'Open|开放',redeal:'Random assignment|随机任命',loss:'Setback penalty|失利扣分',pending:'Return to decision|继续决策',frontline:'Frontline|前线',missionCards:'Missions left|剩余任务',guide:'Select a highlighted territory.|选择高亮地区。',wait:'Stand by|待命',privateOnly:'Visible only to you|仅自己可见',yourTurn:'Your decision|请决策',intro:'Seven officers. Three hidden agents. One command.|七名军官，三名潜伏者，一个指挥部。',voice:'Public channel|公开频道',musicTip:'Volume changes are saved on this device.|音量设置保存在本机。',time:'Chongqing · 1945|重庆 · 一九四五',confidential:'Confidential|绝密',resetNote:'This replaces the current campaign.|此操作会覆盖当前战局。',setbackHelp:'A failed offensive costs 1 VP at round end.|进攻失败在回合结束时扣一分。',switch:'Change|更换',officers:'Command roster|人员名单',lastResult:'Latest order|最新命令',manual:'Field manual|战地手册',events:'Events|事件',turnHelp:'Press Continue to advance the briefing.|点击继续推进战局。'
+}
+const names=['Chiang Kai-shek|蒋介石','Shen Wei|沈巍','Lin Yue|林月','Gu Ming|顾明','Han Zhen|韩振','Su Lan|苏兰','Zhou Wen|周文']
+const posts=['Generalissimo|委员长','1st Commander|第一指挥官','2nd Commander|第二指挥官','Logistics|军政部','Military Intel|军统局','Internal Intel|中统局','Foreign Affairs|外交部']
+const areaNames='西北边区 北部走廊 北部枢纽 西部腹地 中央突出部 中原 西部高原 内陆盆地 东部港口 西南 南部内陆 东南内陆 东南沿海 南部沿海 台湾 东北走廊 延安 中央根据地 北部湾区 北部半岛 上游海岸 东部腹地 下游海岸 东北'.split(' ')
+const eventNames=['Intercepted Orders|破译共军电报','Behind the Lines|建立敌后情报网','The Loyalty Check|内部肃谍','The Supply Audit|军需贪腐案','American Airlift|美国军事援助','Soviet Withdrawal|苏军撤离东北','Hyperinflation|恶性通货膨胀','CCP Counterattack|共军全面反攻']
+const effects=[
+'Advance one legal target without drawing war cards. Adjacency applies.|按前线邻接规则推进一个合法目标，无需抽牌。',
+'Inspect the next three war cards in order.|按顺序查看接下来的三张战牌。',
+'Privately check an officer. The Sleeper reads KMT.|秘密调查一名军官。潜伏者显示为国民党。',
+'Inspect this battle’s two discards or the destruction archive.|查看本次作战的两张弃牌或销毁档案。',
+'Shuffle one Breakthrough into the draw pile.|将一张突破牌洗入牌堆。',
+'Success gives Manchuria to KMT. Failure gives it to CCP.|任务成功则国民党接管东北，失败则中共接管。',
+'Shuffle two Setbacks into the draw pile.|将两张失利牌洗入牌堆。',
+'The Generalissimo must concede one step next to full CCP control. Encircled contests and Taiwan are ineligible. No legal target means no loss.|委员长必须选择与中共完全控制地区相邻的战区，控制权降低一级。被包围的争夺区及台湾不可选，无合法目标则不损失。']
+function tr(v){const p=v.split('|');return !lang?p[0]:lang===1?p[1]||p[0]:p[2]||(p[1]||p[0]).replace(/[\u3400-\u9fff]/g,c=>traditional[c]||c)}
+const t=k=>tr(strings[k]||k)
+
+Object.assign(strings,{
+ fx:'Effects|音效音量|音效音量',
+ stock:'Event deck|事件牌堆|事件牌堆',
+ drawLeft:'Historical events remaining|剩余历史事件|剩餘歷史事件',
+ stockNote:'Copies in the draw pile, grouped by department. The current event and spent cards are excluded.|按部门统计抽牌堆内的剩余张数，不含当前事件及已用牌。|按部門統計抽牌堆內的剩餘張數，不含當前事件及已用牌。',
+ recycleNote:'The pile is empty. Recurring crises return at the next draw.|牌堆已空，下次抽牌时重新洗入循环危机。|牌堆已空，下次抽牌時重新洗入循環危機。',
+ crisisDept:'National Crisis|国家危机|國家危機',
+ operation:'Attack target|进攻目标|進攻目標',
+ fieldOrder:'Field orders|作战命令|作戰命令'
+})
+
+Object.assign(strings,{revealedRole:'Actual role|真实身份|真實身分',unmarked:'Unmarked|未标记|未標記'})
+
+Object.assign(strings,{
+ firstCab:'Cabinet · First ballot|内阁 · 第一轮表决|內閣 · 第一輪表決',
+ secondCab:'Cabinet · Second ballot|内阁 · 第二轮表决|內閣 · 第二輪表決',
+ firstHint:'Keep or change the lineup. Either choice goes to a vote.|留任或改组均须投票。|留任或改組均須投票。',
+ secondHint:'Propose again. The same lineup is allowed. A second rejection forces the third lineup.|再次提名，可沿用原方案。再遭否决后，第三份名单将强制生效。|再次提名，可沿用原方案。再遭否決後，第三份名單將強制生效。',
+ forceHint:'Two ballots failed. The next lineup takes effect without a vote and opens a leadership challenge window.|两轮均未通过。第三份名单直接生效，随后可发起不信任投票。|兩輪均未通過。第三份名單直接生效，隨後可發起不信任投票。',
+ keep:'Propose current cabinet|提议全员留任|提議全員留任',
+ forceKeep:'Order everyone to stay|强制全员留任|強制全員留任',
+ impose:'Issue appointments|下达任命|下達任命',
+ propose:'Submit lineup|提交名单|提交名單',
+ rosterVote:'Approve this cabinet?|是否批准本届内阁？|是否批准本屆內閣？',
+ unchanged:'No changes|全员留任|全員留任',
+ revised:'Revised lineup|内阁改组|內閣改組',
+ forcedCabinet:'Cabinet by decree|强制任命内阁|強制任命內閣',
+ queueHint:'This cabinet is in office. Starting clockwise after the Generalissimo, eligible officers may challenge before the attack.|任命生效。进攻前，从委员长下家起顺时针询问有资格的军官是否挑战。|任命生效。進攻前，從委員長下家起順時針詢問有資格的軍官是否挑戰。',
+ cabWarn:'You have one challenge per game across cabinets and missions. Win to exchange posts with the Generalissimo. A Sleeper takeover wins immediately.|内阁与任务共用一次挑战机会。成功后与委员长交换职位。潜伏者上台则中共立即获胜。|內閣與任務共用一次挑戰機會。成功後與委員長交換職位。潛伏者上台則中共立即獲勝。',
+ challengeNotice:'Leadership challenge|不信任动议|不信任動議',
+ challengeResult:'Challenge result|挑战结果|挑戰結果',
+ excluded:'The incumbent and challenger sit out. Three of the other five votes remove the incumbent.|现任委员长与挑战者回避，其余五人中三票赞成即可罢免。|現任委員長與挑戰者迴避，其餘五人中三票贊成即可罷免。',
+ takeover:'Challenge successful|挑战成功|挑戰成功',
+ cabSwap:'The officers have exchanged posts. The new Generalissimo directs the attack.|双方已交换职务，由新委员长指挥进攻。|雙方已交換職務，由新委員長指揮進攻。',
+ cabStands:'The cabinet stands. The incumbent directs the attack.|内阁维持原职，由现任委员长指挥进攻。|內閣維持原職，由現任委員長指揮進攻。',
+ missionStands:'The emergency team will proceed.|强制任命的小组继续执行任务。|強制任命的小組繼續執行任務。',
+ commandChange:'Command transferred|指挥权更替|指揮權更替'
+})
+
+
+Object.assign(strings,{
+ publicIdentity:'Your public allegiance|你的公开身份|你的公開身分',
+ publicStamp:'Public record|公开|公開',
+ publicChiang:'You are Chiang Kai-shek. Everyone knows you are a KMT loyalist, even if you leave command.|你是蒋介石。所有玩家都知道你忠于国民党，即使你卸任委员长，这一身份仍然公开。|你是蔣介石。所有玩家都知道你忠於國民黨，即使你卸任委員長，這一身分仍然公開。'
+})
+
+</script>
+<script>
+// Local score and period foley. All foley and stings are synthesized here.
+const sound=(()=>{
+ let ctx,fx,room,score,ending,duck=1,fall,started=false,clock=0
+ const clamp01=n=>Math.min(1,Math.max(n,0))
+ function set(){
+  if(!ctx)return
+  score.volume=clamp01(prefs.music/100*.76*duck*(ending?0:1))
+  if(ending)ending.volume=clamp01(prefs.music/100*.75)
+  fx.gain.setTargetAtTime(prefs.fx/100,ctx.currentTime,.018)
+  room.gain.setTargetAtTime(prefs.amb/100,ctx.currentTime,.08)
+ }
+ function bus(dest){
+  const g=ctx.createGain();g.connect(dest);return g
+ }
+ function track(n){
+  let a=new Audio('assets/'+n+'.wav');a.loop=true;a.volume=0;return a
+ }
+ function run(){
+  if(document.hidden||!ctx)return
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  const a=ending||score;if(a.paused&&!a.ended)a.play().catch(()=>{})
+ }
+ function start(){
+  if(started){run();return}
+  if(!window.AudioContext)return
+  ctx=new AudioContext()
+  const limiter=ctx.createDynamicsCompressor()
+  limiter.threshold.value=-13;limiter.ratio.value=5;limiter.connect(ctx.destination)
+  fx=bus(limiter);room=bus(limiter)
+  score=track('NightCourier')
+  started=true;set();run()
+  // A clock escapement, distant telegraph and muted desk movement.
+  setInterval(()=>{
+   if(document.hidden||ctx.state!=='running')return
+   let b=clock++%37
+   if(b%2===0&&b<24)tap(0,b%4?1340:1010,.026,-.56,room)
+   if(b===9||b===28)for(let j of [0,.098,.31,.54,.625])tap(j,740+40*Math.random(),.035,.62,room)
+   if(b===20||b===33)paper(.32,room)
+  },1000)
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(!ctx)return
+  if(document.hidden){score.pause();ending?.pause();ctx.suspend()}else run()
+ })
+ function voice(delay,len,amp,pan,dest,src,attack=.004){
+  const t=ctx.currentTime+delay,g=ctx.createGain(),p=ctx.createStereoPanner()
+  p.pan.value=pan
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+attack)
+  g.gain.exponentialRampToValueAtTime(.00001,t+len)
+  src.connect(g).connect(p).connect(dest)
+  return t
+ }
+ function tone(delay,f,len,v,p=0,dest=fx,slide=1,attack=.004){
+  const o=ctx.createOscillator(),t=voice(delay,len,v,p,dest,o,attack)
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*slide,t+len*.48)
+  o.start(t);o.stop(t+len)
+ }
+ function brush(delay,f,end,len,v,p=0,dest=fx,attack=.005){
+  const a=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),w=a.getChannelData(0)
+  for(let i=0;i<w.length;i++)w[i]=Math.random()*2-1
+  const b=ctx.createBufferSource(),h=ctx.createBiquadFilter()
+  b.buffer=a;h.type='bandpass';h.Q.value=.79;b.connect(h)
+  const t=voice(delay,len,v,p,dest,h,attack)
+  h.frequency.setValueAtTime(f,t);h.frequency.exponentialRampToValueAtTime(end,t+len*.65)
+  b.start(t)
+ }
+ function tap(d,f,v,p,dest=fx){
+  tone(d,f,.062,v,p,dest,.68,.001);tone(d+.008,f*.39,.09,v*.64,p,dest,.84)
+  brush(d,2600,1050,.08,v*1.2,p,dest,.001)
+ }
+ function paper(v=1,dest=fx){
+  for(let j=0;j<4;j++)brush(.027*j+Math.random()*.012,1400+j*320,640,.175,.145*v,-.24+j*.15,dest,.018)
+  tap(.146,620,.088*v,.22,dest)
+ }
+ function march(){
+  for(let i=0;i<5;i++){
+   const d=i*.286,p=i%2?.25:-.25,v=[.57,.82,1,.81,.56][i]
+   for(let j=0;j<3;j++){
+    let z=d+j*.02+Math.random()*.01
+    tone(z,112+j*16,.31,.135*v,p,fx,.55)
+    brush(z,370,130,.23,.21*v,p)
+    brush(z+.035,1840,470,.19,.086*v,-p,fx,.02)
+   }
+   if(i%2===0)tap(d+.09,1270,.058*v,p)
+  }
+ }
+ function bell(n,d,v,duration=.65){
+  const f=440*2**((n-69)/12)
+  tone(d,f,duration,v,0,fx,1,.012)
+  tone(d,f*2.003,duration*.65,v*.32,-.25)
+  tone(d,f*3.008,duration*.42,v*.15,.22)
+  tone(d+.089,f*1.002,duration*.87,v*.24,.4)
+ }
+ function sting(kind){
+  const lines={mil:[50,69,74,76],internal:[50,65,64,57],foreign:[57,62,69,78],crisis:[38,50,49,45],
+   win:[50,57,62,65,69],loss:[50,57,53,49,38],pass:[57,62,69],deny:[57,53,49]}
+  const notes=lines[kind];if(!notes)return
+  const small=notes.length===3
+  notes.forEach((n,i)=>bell(n,[0,.094,.202,.356,.47][i],(small?.098:.158)*(i===0?1.3:1),small?.4:.63))
+  if(!small)tone(0,103,.68,.19,0,fx,.56)
+  if(kind==='mil')for(let d of [0,.07,.235])tap(d,1480,.082,.25)
+  if(kind==='internal')brush(.08,2000,430,.49,.094,-.31,fx,.09)
+  if(kind==='foreign')bell(74,.28,.087)
+ }
+ function challengeCue(k){
+   if(k==='challengeCall'){
+    // Gavel knocks and an unresolved minor second
+    for(const d of [0,.183]){
+     tap(d,490,.29,-.1);tone(d,115,.34,.29,.08,fx,.62)
+     brush(d,1320,375,.125,.21)
+    }
+    bell(57,.24,.19,.91);bell(58,.4,.145,.77)
+   }else if(k==='challengeWon'){
+    for(let j=0;j<5;j++){
+     let n=[45,52,57,61,64][j],d=j*.123
+     bell(n,d,.21,1.01);tone(d,440*2**((n-57)/12),.82,.09,-.2,fx,1,.037)
+    }
+    brush(.4,640,3900,.61,.145,.22,fx,.11)
+   }else{
+    for(let j=0;j<4;j++)bell([55,51,46,39][j],j*.148,.2,1.04)
+    tone(.455,142,.79,.33,0,fx,.39);tap(.455,294,.27,0)
+   }
+ }
+ function cue(k){
+  if(!ctx||!prefs.fx)return
+  if(k==='paper')return paper()
+  if(k==='tick')return tap(0,685+Math.random()*155,.094,0)
+  if(k==='seal')return tap(0,385,.158,.08)
+  if(k==='deal')return paper(.57)
+  if(!k)return
+  if(k.startsWith('challenge'))challengeCue(k);else if(k==='march')march();else if(k==='breakthrough'||k==='setback')battleCue(k==='breakthrough');else sting(k)
+  duck=k==='breakthrough'||k==='setback'?.31:.62;set();clearTimeout(fall)
+  fall=setTimeout(function rise(){duck=Math.min(1,duck+.04);set();if(duck<1)fall=setTimeout(rise,34)},k.startsWith('challenge')?950:k==='march'?1250:k==='breakthrough'||k==='setback'?1490:605)
+ }
+
+ function battleCue(ok){
+   // Deep impact, drum flams, then an ascending fanfare or a collapsing low chord.
+   tone(0,132,.87,.38,0,fx,.37)
+   brush(0,720,85,.69,.49,-.09)
+   brush(.06,4300,1280,.86,.123,.29,fx,.05)
+   for(const d of [.18,.245,.36,.59]){
+    tone(d,114,.38,.126,-.16,fx,.58)
+    brush(d,990,286,.29,.16,.24)
+   }
+   const notes=ok?[50,57,62,66,69]:[53,52,49,45,38]
+   notes.forEach((n,j)=>{
+    let f=440*2**((n-69)/12),d=[0,.165,.345,.56,.635][j]
+    for(let k of [1,2,3,4]){
+     tone(d,f*k,1.22,.184/k,-.28,fx,ok?1:.962,.044)
+     tone(d+.016,f*k*1.004,1.32,.129/k,.28,fx,ok?1:.955,.054)
+    }
+   })
+   tone(.62,ok?146.83:73.42,1.39,.235,0,fx,ok?1:.71,.022)
+   if(ok)bell(74,.69,.144,1.15)
+   else brush(.51,680,72,1.22,.3,0,fx,.09)
+ }
+ function finale(red,won){
+  if(!ctx||ending)return
+  score.pause()
+  ending=track(red?(won?'RedDawn':'LastEmbers'):(won?'BlueStandard':'CapitolDusk'))
+  ending.loop=false;set();run()
+ }
+ function reset(){
+  if(!ending)return
+  ending.pause();ending=null;set();run()
+ }
+ return {start,set,cue,finale,reset}
+})()
+
+</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),app=$('app'),dlg=$('dialog')
+function loadData(k){try{return JSON.parse(localStorage.getItem('az11.'+k))}catch{return null}}
+let saved=true
+function save(k,v){if(k==='match-v16'&&typeof drill!=='undefined'&&drill)return;try{localStorage.setItem('az11.'+k,JSON.stringify(v))}catch{saved=false}}
+let prefs=loadData('prefs')||{lang:0,music:34,amb:42},lang=prefs.lang
+let session=loadData('match-v16'),s,g,q,tab=0,mapMode='',focusZone=16,selected=[],swap=-1
+prefs.fx??=52
+let playing=false,me=0,online=null
+const escapeText=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const B=(id,label,cl='',disabled=false)=>`<button data-do="${id}" class="${cl}" ${disabled?'disabled':''}>${label}</button>`
+const btn=(id,k,cl='',disabled=false)=>B(id,t(k),cl,disabled)
+const signed=n=>n>0?'+'+n:n
+const who=i=>i===s.chiang?0:i===0?s.chiang:i
+const displayName=i=>online?.nicks?.[online.order?.[i]]?escapeText(online.nicks[online.order[i]]):tr(names[who(i)])+(online?' · AI':'')
+const name=i=>displayName(i)+(i===me?' • '+t('you'):'')
+const office=i=>s.roster.includes(i)?tr(posts[s.roster.indexOf(i)]):t('wait')
+const portrait=i=>`<span class="sprite" style="background-position:${who(i)%4*100/3}% ${who(i)>3?100:0}%"></span>`
+const roles=['loyal','spy','sleeper'],markNames=['loyal','spy','conflict']
+const region=i=>zones[i].id+' · '+tr((i===16?'Yan’an':zones[i].name)+'|'+areaNames[i])
+const side=i=>t(['soviet','kmt','ccp','contested'][i])
+const cardsText=a=>a.map(c=>t(c?'break':'fail')).join(' / ')
+const list=a=>a.map(name).join(' · ')
+const assignment=(a,privateView=false)=>a.map((p,i)=>tr(posts[i])+' — '+name(p)+(privateView?teamMark(p):'')).join('<br>')
+const tag=k=>`<span class="cap">${t(k)}</span>`
+const row=(k,v)=>`<div class="row between"><span>${t(k)}</span><b>${v}</b></div>`
+const stat=()=>s.over||s.phase==='score'?s.v:s.v+roundMovement(s)
+function show(title,content,cl='',close='close'){
+ dlg.className=cl
+ dlg.innerHTML=`<div class="head"><h2 id="heading">${title}</h2>${close?B(close,'×','small'):''}</div>${content}`
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+}
+const actions=h=>'<div class="actions">'+h+'</div>'
+const go=()=>actions(btn('advance','next','primary'))
+const close=()=>{if(dlg.open)dlg.close()}
+function title(){
+ close();playing=false;sound.reset();sound.set();document.documentElement.lang=['en','zh-Hans','zh-Hant'][lang]
+ app.innerHTML=`<div class="title"><section class="menu">
+ <h1><canvas id="logo" width="238" height="65" aria-label="暗战 1945"></canvas></h1>
+ <div class="rule"><span class="subtitle">HIGH COMMAND</span></div>
+ <nav>${session&&!session.ended?btn('resume','resume','play'):''}
+ ${btn('new',session&&!session.ended?'newGame':'single',session&&!session.ended?'':'play')}
+ ${btn('multi','multi')}
+ ${btn('settings','settings')}
+ ${btn('tutorial','tutorial')}</nav>
+ <div class="menuFoot"><small>${t('time')}</small></div></section>
+ <small class="edition">AZ / 1.0</small></div>`
+ const c=$('logo').getContext('2d')
+ c.fillStyle='#f7db9f';c.font='900 54px SimHei, Microsoft YaHei, sans-serif';c.fillText(lang===2?'暗戰':'暗战',0,51,110)
+ c.font='900 50px Georgia';c.fillStyle='#f4cb80';c.fillText('1945',119,51,117)
+ // Quantize the small title mask to keep pixel edges clean when magnified.
+ const pix=c.getImageData(0,0,238,65)
+ for(let k=3;k<pix.data.length;k+=4)pix.data[k]=pix.data[k]>90?255:0
+ c.putImageData(pix,0,0)
+}
+function settings(){
+ show(t('settings'),`<div class="stack"><label class="setting">${tag('lang')}<select id="language">${['English','简体中文','繁體中文'].map((n,i)=>`<option value="${i}" ${lang===i?'selected':''}>${n}</option>`).join('')}</select></label>
+ ${['music','amb','fx'].map((k,i)=>`<label class="setting">${row(['music','ambient','fx'][i],'<span id="'+k+'Level">'+prefs[k]+'%</span>')}<input id="${k}" type="range" min="0" max="100" value="${prefs[k]}"></label>`).join('')}
+ <p class="muted">${saved?t('musicTip'):t('noSave')}</p>
+ ${playing?btn('title',online?'exitRoom':'return'):''}${btn('close','done','primary')}</div>`)
+ $('language').onchange=e=>{
+   prefs.lang=lang=+e.target.value;save('prefs',prefs)
+   if(playing)render();else title()
+   settings()
+ }
+ for(const k of ['music','amb','fx'])$(k).oninput=e=>{
+   prefs[k]=+e.target.value;$(k+'Level').textContent=prefs[k]+'%';save('prefs',prefs);sound.set()
+ }
+}
+function chooseSeat(){
+ const option=(id,label,info,index)=>B('seat:'+id,
+   '<span class="sprite" style="background-position:'+index+'% 0"></span><span><b>'+t(label)+'</b><em>'+t(info)+'</em></span>','seatChoice')
+ show(t('chooseSeat'),'<div class="stack">'+option('chief','asChiang','chiangInfo',0)+
+   option('officer','officerSeat','officerInfo',100/3)+
+   (session&&!session.ended?'<p class="muted">'+t('resetNote')+'</p>':'')+'</div>')
+}
+function launch(fresh,preferred=-1){
+ close();mapMode='';playing=true;sound.set();tab=0;selected=[];swap=-1;focusZone=16
+ if(fresh)session={preferred,seed:crypto.getRandomValues(new Uint32Array(1))[0],inputs:[],marks:{},chat:[]}
+ s={};g=campaign(session.seed,s,session.preferred);q=g.next().value
+ for(const a of session.inputs)q=g.next(a).value
+ save('match-v16',session);render();promptView()
+}
+function advance(input=null){
+ if(online)return sendRoom('play',{id:online.id,step:online.step,value:input})
+ close();const logStart=s.log.length,prior=q.key;session.inputs.push(input)
+ q=g.next(input).value
+ session.ended=s.over;save('match-v16',session)
+ mapMode='';tab=0;selected=[];swap=-1
+ const fresh=s.log.slice(logStart)
+ const present=()=>{
+ render()
+ feedback(fresh,prior)
+ if(drill){coachPresent();return}
+ if(['cabinetReveal','forcedCabinet','leadVote','challengeNotice','challengeResult','rosterVote','challenge','result','first','second','destroy','floor','finding','auditReport','recon','missionResult','end'].includes(q.key))promptView()
+ }
+ const order=fresh.find(v=>v.key==='attackAt')
+ if(order)dispatchTarget(order.args[1],present);else present()
+}
+const identityTitle=()=>t(s.chiang===me?'publicIdentity':'identity')
+function dossier(){
+ return `<div class="hero"><div class="bigface">${portrait(me)}</div><div><span class="stamp">${t(s.chiang===me?'publicStamp':'confidential')}</span>
+ <h2 class="${s.role?'red':'blue'}">${t(roles[s.role])}</h2>${name(me)} • ${office(me)}</div></div>
+ <div class="stack">${s.chiang===me?'<p class="gold">'+t('publicChiang')+'</p>':''}<p>${t(['aimL','aimC','aimS'][s.role])}</p>
+ ${s.allies.length?'<p>'+tag('allies')+'<br>'+s.allies.filter(([i])=>i!==me).map(([i,r])=>name(i)+' · '+t(roles[r])).join('<br>')+'</p>':''}
+ <p class="muted">${s.chiang===me?'':t('chiang')} ${t('markHint')}</p></div>`
+}
+function inspectSeat(i){
+ const mark=session.marks[i]
+ show(t('file'),`<div class="hero"><div class="bigface">${portrait(i)}</div><div>${tag('order')} ${i+1}<h3>${name(i)}</h3><p class="gold">${office(i)}</p>${t(s.used.includes(i)?'spent':'unused')}</div></div>
+ ${s.over?'<p class="role">'+t(roles[s.identities[i]])+'</p>':''}
+ ${i===s.chiang?'<p>'+t('chiang')+'</p>':''}
+ <hr>${tag('marker')}${actions(markNames.map((k,j)=>btn('mark:'+i+':'+j,k,mark===j?'selected':'')).join('')+btn('mark:'+i+':3','clear'))}
+ <p class="muted" style="margin-top:14px">${t('privateOnly')}</p>`)
+}
+function logLine({key:k,args:[a,b,c,d]}){
+ const prefix=l=>'<strong>'+t(l)+'</strong> · '
+ switch(k){
+ case 'leader':return prefix(k)+name(a)
+ case 'forcedCabinet':case 'appointed':case 'proposed':return prefix(k)+'<br>'+assignment(a)
+ case 'ballots':return prefix(k)+b+' '+t('yes')+'<br>'+a.map(([i,y])=>'<span class="'+(y?'blue':'red')+'">'+(y?'✓ ':'× ')+name(i)+'</span>').join(' · ')
+ case 'attackAt':return name(a)+' → '+region(b)
+ case 'result':return prefix(b?'break':'fail')+region(a)+' → '+side(c)
+ case 'surrender':case 'warning':return prefix(k==='warning'?'danger':k)+a.map(region).join(', ')
+ case 'claims':return prefix(k)+'<br>'+name(a)+' '+b+' / '+name(c)+' '+d
+ case 'logisticsReview':return prefix(k)+region(a)+' · '+name(b)
+ case 'destroyed':return prefix(k)+name(a)
+ case 'drawEvent':return prefix('event')+tr(eventNames[a])
+ case 'countered':case 'advanced':return prefix(k==='countered'?'enemy':'orders')+region(a)+' → '+side(b)
+ case 'team':case 'emergencyTeam':return prefix(k)+list(b)
+ case 'passed':case 'challenger':case 'blocked':case 'withheld':return prefix(k)+name(a)
+ case 'commandChange':case 'newLeader':return prefix(k)+name(b)+' → '+name(a)
+ case 'missionResult':return prefix(b?'failure':'success')+t('assist')+' '+a+' / '+t('sabotage')+' '+b+(c?' · −'+c+' VP':'')
+ case 'check':return prefix(k)+name(a)+' → '+name(b)
+ case 'reported':return prefix(k)+name(a)+' → '+name(b)+' · '+side(c+1)
+ case 'auditChoice':return name(a)+' · '+t(b?'archive':'front')
+ case 'auditSays':return prefix(k)+name(a)+' · '+t('break')+' '+b+' / '+t('fail')+' '+c
+ case 'manchuria':return region(23)+' → '+side(a)
+ case 'score':return prefix(k)+signed(a)+' → '+signed(b)+' VP'
+ case 'privateCheck':return prefix(k)+name(a)+' · '+side(b+1)
+ case 'privateCards':return prefix(k)+cardsText(a)
+ case 'privateDestroy':return prefix(k)+cardsText([a])+' / '+cardsText(b)
+ case 'shared':return name(a)+' · '+escapeText(b)
+ case 'chat':return prefix('you')+escapeText(a)
+ default:return t(k)
+ }
+}
+function feed(){
+ const entries=s.log.flatMap((v,i)=>[v,...session.chat.filter(m=>m.after===i)])
+ let round=0,out=''
+ for(const v of entries){
+   if(v.key.startsWith('private')!==!!tab)continue
+   if(v.r!==round){round=v.r;out+='<h4>'+t('round')+' '+round+'</h4>'}
+   out+='<p>'+logLine(v)+'</p>'
+ }
+ if(online&&!tab)out+=online.chat.map(m=>'<p>'+logLine({key:'shared',args:[m.i,m.text]})+'</p>').join('')
+ if(tab)out=`<p>${t(roles[s.role])} · ${name(me)}</p>${btn('dossier','identityBtn','small')}<p>${t('marker')}</p>${Object.entries(session.marks).map(([i,m])=>'<p>'+name(+i)+' · '+t(markNames[m])+'</p>').join('')||t('markHint')}`+out
+ $('feed').innerHTML=out
+ if(!tab)$('feed').scrollTop=$('feed').scrollHeight
+}
+const fills=['#d8a445','#3879a0','#b74738','#935d91']
+function svg(big){
+ const valid=mapMode==='select'?q.options:null
+ return `<svg viewBox="${big?'261 0 690 778':'-181 0 1130 780'}" xmlns="http://www.w3.org/2000/svg">${big?'':'<path d="M282 233 L254 224 226 179 182 163 157 125 135 131 113 94 85 76 66 94 43 98 36 140 -22 148 -26 189 -70 194 -77 222 -64 247 -118 267 -147 257 -163 288 -136 305 -155 337 -105 370 -74 382 -47 431 -6 443 2 470 53 486 103 501 120 523 162 520 182 551 235 545 282 583Z" fill="#34454a" stroke="#112025" stroke-width="4"/>'}${zones.map(({id,w,x,y,pts},i)=>{
+   const sel=big&&focusZone===i,can=valid?.includes(i)
+   return `<g ${big?'data-do="zone:'+i+'" role="button" tabindex="0"':''} opacity="${valid&&!can&&!sel?.45:1}"><title>${region(i)} · ${side(s.map[i])} · ${w} VP</title><polygon points="${pts}" fill="${fills[s.map[i]]}" stroke="${sel?'#fffac2':can?'#f0ce78':'#101d26'}" stroke-width="${sel?6:can?4:big?2.4:5}"/>${big?'<text x="'+x+'" y="'+y+'">'+id+'</text><text x="'+x+'" y="'+(y+14)+'">'+w+'</text>':''}</g>`
+ }).join('')}</svg>`
+}
+function showMap(){
+ const i=focusZone,z=zones[i],a=s.map,[,k,c]=income(a),select=mapMode==='select'
+ const eligible=targets(a).includes(i),def=counters(a).includes(i)
+ $('atlas').innerHTML=`<section class="map"><div class="row between"><h2>${t(select?q.key:'board')}</h2>${btn('unmap','hide','small')}</div>
+ <div class="legend row">${fills.map((color,j)=>'<b style="--c:'+color+'">'+side(j)+'</b>').join('')}</div>
+ <div class="body">${svg(true)}
+ <div class="chart paper">${tag('income')}
+ ${row('kmt',k+' VP')}${row('ccp',(c-11)+' + 11 = '+c+' VP')}${row('support',t('ccp')+' +11')}${row('loss',-s.loss)+row('missionLoss',-s.missionLoss)}
+ ${row(s.phase==='score'||s.over?'score':'projection',signed(roundMovement(s))+' → '+signed(stat()))}
+ <p>${t('contested')} · ${ids.filter(j=>a[j]===3).map(j=>zones[j].id).join(', ')||t('none')}</p>
+ <h3 class="gold">${region(i)}</h3>${row('control',side(a[i]))}${row('value',z.w+' VP')}${row('target',t(eligible?'active':'unavailable'))}${row('enemy',t(def?'active':'unavailable'))}
+ <p>${t('neighbours')} · ${z.adj.map(j=>zones[j].id).join(', ')||t('none')}</p>
+ ${i===23?t('immune'):i===14?t('protect'):s.marked.includes(i)?t('danger'):a[i]===3&&surrounded(a,i,1)?t('safe'):''}
+ <p class="muted">${t(select?'guide':'mapHelp')}</p></div></div>
+ <div class="row between"><select id="district" aria-label="${t('region')}">${zones.map((z,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+region(j)+'</option>').join('')}</select>
+ ${select?btn('move',q.key,'primary',!q.options.includes(i)):''}</div></section>`
+ $('district').onchange=e=>{sound.cue('tick');focusZone=+e.target.value;showMap()}
+}
+function voteChip(i){
+ if(q.key!=='voteReveal')return ''
+ const yes=q.ballots.find(([p])=>p===i)[1]
+ return '<span class="voteChip '+(yes?'aye':'nay')+'">'+(yes?'✓ ':'✕ ')+t(yes?'forVote':'againstVote')+(i===s.roster[0]?' ×2':'')+'</span>'
+}
+function teamMark(i){
+ const k=markNames[session.marks[i]]
+ return k?'<span class="teamMark '+k+'">'+t(k)+'</span>':''
+}
+function render(){
+ document.documentElement.lang=['en','zh-Hans','zh-Hant'][lang]
+ const g=s.roster[0]
+ const order=seats.map(i=>(g+i)%7)
+ const canTalk=online?online.canTalk:['roster','attack','ordersIn','nominate','teamVote','leadVote','score','rosterVote','event'].includes(q.key)
+ const panel=q.key==='voteReveal'?
+   '<div class="dock" role="status"><div>'+tag('voteReveal')+'<h3>'+t(q.passed?'approved':'rejected')+' · '+q.yes+' / 8 '+t('yes')+'</h3></div>'+btn('advance','next','primary')+'</div>':
+   `<div class="dock"><div>${tag(s.phase)}<h3>${q.key==='event'?tr(eventNames[q.event]):q.key==='identity'?identityTitle():q.key==='awaiting'?t('awaiting')+' · '+list(q.waiting):t(q.key)}</h3>
+ ${s.marked.length?'<small>'+t('danger')+' '+s.marked.map(i=>zones[i].id).join(' ')+'</small>':''}</div>
+ <div class="row">${s.event!==null&&!s.over?btn('readEvent','event','small'):''}
+ ${q.key==='awaiting'?'':btn('decision',s.over?'end':q.options.length||q.key==='roster'?'yourTurn':'view','primary')}</div></div>`
+ app.innerHTML=`<div class="game"><section class="west">
+ <header class="top"><b class="brand">${lang===2?'暗戰':'暗战'} 1945</b><span class="round">${tag('round')} <b>${s.round}</b></span>
+ <div class="victory"><div class="row between"><small class="red">${t('ccp')} −15</small><b>${signed(s.v)} VP</b><small class="blue">+15 ${t('kmt')}</small></div>
+ <div class="track">${Array.from({length:31},(_,i)=>'<i class="'+(i===clamp(s.v,-15,15)+15?'now':'')+'"></i>').join('')}</div></div>
+ ${btn('stock','stock','small stockBtn')}${btn('dossier','file','small')}${btn('settings','menu','small')}</header>
+ <div class="scene"><canvas class="weather" aria-hidden="true"></canvas><div class="lightShade"></div>
+ ${order.map((i,pos)=>B('officer:'+i,voteChip(i)+portrait(i)+`<span class="plate">${s.team?.includes(i)?'<span class="ribbon" title="'+t('meeting')+'">◆</span>':''}${i===me?'<span class="badge">'+t('you')+'</span>':''}
+ ${session.marks[i]!=null?'<span class="badge mark '+markNames[session.marks[i]]+'">'+t(markNames[session.marks[i]])+'</span>':''}
+ ${displayName(i)}<em>${office(i)}</em></span>`,'person p'+pos+(i===g?' chief':'')+(i===me?' me':''))).join('')}
+ <div class="deck"><img src="assets/War_Back.png" alt="${t('war')}"><img src="assets/Event_Back.png" alt="${t('event')}"></div>
+ <div id="atlas"></div></div>${panel}</section>
+ <aside class="side"><button class="mini" data-do="map" aria-label="${t('details')}">${tag('field')}${svg(false)}<span class="expand">⛶</span></button>
+ <div class="tabs">${btn('tab:0','record',!tab?'on':'')}${btn('tab:1','notes',tab?'on':'')}</div>
+ <div class="feed" id="feed" aria-live="polite"></div>
+ <form class="chat" id="chat"><input id="msg" autocomplete="off" maxlength="260" aria-label="${t('voice')}" placeholder="${t(canTalk?'say':'silent')}" ${canTalk?'':'disabled'}><button class="small" ${canTalk?'':'disabled'}>${t('chat')}</button></form></aside></div>`
+ feed()
+ $('chat').onsubmit=e=>{
+   e.preventDefault();if(drill)return;const v=$('msg').value.trim()
+   if(online&&v&&canTalk){$('msg').value='';return sendRoom('chat',{id:online.id,text:v})}
+   if(v&&canTalk){session.chat.push({after:s.log.length-1,r:s.round,key:'chat',args:[v]});save('match-v16',session);tab=0;render()}
+ }
+ roomWeather()
+ if(mapMode)showMap()
+}
+function cardShelf(cards,interactive=false){
+ return `<div class="cardshelf ${cards.length>3?'many':''}">${cards.map((v,i)=>{
+   const pic='<img src="assets/'+(v?'Breakthrough':'Setback')+'.png" alt="'+t(v?'break':'fail')+'">'
+   return interactive?B('answer:'+i,pic,'card',!q.options.includes(i)):'<div class="card">'+pic+'</div>'
+ }).join('')}</div>`
+}
+function showEvent(e,active){
+ const d=s.roster[4+Math.floor(e/2)]
+ show(t('event')+' · E0'+(e+1),`<div class="eventview"><img src="assets/${eventArt[e]}" alt="${tr(eventNames[e])}"><div class="stack">
+ ${e<6?'<small>'+name(d)+' · '+office(d)+' · '+sizes[e]+'</small>':''}<h2>${tr(eventNames[e])}</h2>${e===7?'<span class="stamp">'+t('rulesVersion')+'</span>':''}<p>${tr(effects[e])}</p>${e<6?'<b class="red">'+t('missionRisk')+' · −'+sizes[e]+' VP</b>':''}
+ ${active&&q.last?'<b class="red">'+t('last')+'</b>':''}${active?btn('advance','resolve','primary'):btn('close','done')}</div></div>`,'wide')
+}
+function playerGrid(players,action,selected=[],offices=false){
+ return '<div class="grid">'+players.map((i,j)=>B(action+':'+i,portrait(i)+'<span class="cabinet">'+name(i)+(offices?teamMark(i):'')+'</span><em>'+ (offices?tr(posts[j+1]):office(i))+'</em>',selected.includes(i)?'armed':'')).join('')+'</div>'
+}
+function promptView(){
+ if(q.key==='voteReveal'||q.key==='awaiting')return
+ let k=q.key,body='',cl='',title=t(k),a=q.options
+ const choices=labels=>actions(a.map((v,i)=>B('answer:'+v,t(labels[i]),i===0?'primary':'')).join(''))
+ const votes=help=>'<p class="muted">'+t(help)+'</p>'+choices(['yes','no'])
+ const team=(showHeader=true)=>(showHeader?'<p class="gold">'+tr(eventNames[s.event])+'</p>'+((q.key==='missionResult')?'':'<p class="muted">'+t('missionRisk')+' · −'+sizes[s.event]+' VP</p>'):'')+'<div class="teamline">'+(q.team||s.team).map(i=>'<div>'+portrait(i)+name(i)+'<br><small>'+office(i)+'</small>'+teamMark(i)+'</div>').join('')+'</div>'
+ const lineup=r=>'<div class="cabinet slate">'+assignment(r,true)+'</div>'
+ const contest=()=>'<h3 class="office-candidate">'+name(q.incumbent)+' → '+name(q.challenger)+'</h3>'+(q.cabinet?lineup(s.roster):team())
+ const verdict=n=>'<div class="report '+(q.passed?'blue':'red')+'">'+t(q.passed?'approved':'rejected')+' · '+q.yes+' / '+n+'</div><div class="roll ballots">'+q.ballots.map(([i,y])=>'<div><span>'+name(i)+'</span><b class="'+(y?'blue':'red')+'">'+t(y?'yes':'no')+'</b></div>').join('')+'</div>'
+ const nums=()=>actions(a.map(x=>B('answer:'+x,x<0?t('withhold'):x)).join(''))
+ switch(k){
+ case 'awaiting':return
+ case 'identity':title=identityTitle();body=dossier()+go();break
+ case 'roster':
+   if(q.optional)title=t(q.forced?'forcedCabinet':q.attempt===2?'secondCab':'firstCab')
+   if(!selected.length)selected=q.suggested.slice()
+   body=(q.optional?'<p class="gold">'+t(q.forced?'forceHint':q.attempt===2?'secondHint':'firstHint')+'</p>':'')+'<p class="muted">'+t('assign')+'</p>'+playerGrid(selected.slice(1),'swap',[swap],true)+actions((q.optional?btn('keep',q.forced?'forceKeep':'keep'):'')+btn('appoint',q.forced?'impose':q.optional?'propose':'confirm','primary'))
+   cl='wide';break
+ case 'rosterVote':
+   body='<p class="gold">'+t(q.attempt===2?'secondCab':'firstCab')+' · '+t(q.proposed.every((p,i)=>s.roster[i]===p)?'unchanged':'revised')+'</p>'+lineup(q.proposed)+votes('four');break
+ case 'cabinetReveal':
+   title=t('rosterVote')
+   body=verdict(7)+(!q.passed?'<p class="gold">'+t(q.attempt===1?'secondHint':'forceHint')+'</p>':'')+go();break
+ case 'forcedCabinet':body=lineup(q.proposed)+'<p class="gold">'+t('queueHint')+'</p>'+go();break
+ case 'challengeNotice':
+   body=contest()+'<p>'+t('excluded')+'</p>'+go();break
+ case 'challengeResult':
+   title=t(q.passed?'takeover':'blocked')
+   body='<p class="gold">'+name(q.challenger)+' · '+t('challenger')+'</p>'+verdict(5)+'<p>'+t(q.instant?'sleeperWin':q.cabinet?(q.passed?'cabSwap':'cabStands'):(q.passed?'newLeader':'missionStands'))+'</p>'+go();break
+ case 'attack':case 'orders':case 'counter':
+   mapMode='select';focusZone=a.includes(focusZone)?focusZone:a[0];showMap();return
+ case 'ordersIn':body='<h2 class="gold">'+region(q.region)+'</h2><p>'+office(s.roster[1])+' · '+name(s.roster[1])+'<br>'+office(s.roster[2])+' · '+name(s.roster[2])+'</p>'+go();break
+ case 'first':case 'second':case 'destroy':case 'floor':case 'result':case 'recon':
+   cl='cards';body=(q.region!=null?'<p>'+region(q.region)+' → '+side(s.map[q.region])+'</p>':tag('private'))
+   if(a.length)body+='<p>'+t(k+'Help')+'</p>'
+   body+=cardShelf(q.cards,!!a.length)+(a.length?'':go());break
+ case 'declare':body='<p>'+t('seen')+' '+q.count+' · '+t('blind')+'</p>'+nums();break
+ case 'event':return showEvent(q.event,true)
+ case 'teamVote':{
+   cl='wide approval'
+   const e=s.event
+   body='<div class="approvalLayout"><img src="assets/'+eventArt[e]+'" alt="'+tr(eventNames[e])+'"><section><h3>'+tr(eventNames[e])+'</h3><p>'+tr(effects[e])+'</p><p class="red">'+t('missionRisk')+' · −'+sizes[e]+' VP</p>'+
+     team(false)+votes('five')+'</section></div>'
+   break
+ }
+ case 'challenge':body=(q.cabinet?lineup(s.roster):team())+'<p>'+t(q.cabinet?'cabWarn':'warn')+'</p>'+choices(['challengeBtn','pass']);break
+ case 'leadVote':body=contest()+votes('three');break
+ case 'commit':body=team()+'<p>'+t('secret')+'</p>'+choices(['assist','sabotage']);break
+ case 'missionResult':body=team()+'<div class="report '+(q.n?'red':'blue')+'">'+t(q.n?'failure':'success')+'</div>'+row('assist',q.team.length-q.n)+row('sabotage',q.n)+row('missionLoss',-s.missionLoss)+go();break
+ case 'nominate':case 'emergency':
+   cl='wide';body='<p class="gold">'+tr(eventNames[s.event])+' · '+name(q.director)+'</p><p>'+t('pick')+' '+(sizes[s.event]-1)+'</p>'+
+   playerGrid(seats.filter(i=>i!==s.roster[0]&&i!==q.director),'partner',selected)+actions(btn('submitTeam','confirm','primary',!teamSelection()))
+   break
+ case 'investigate':cl='wide';body=playerGrid(a,'answer');break
+ case 'finding':
+   body=tag('private')+'<div class="hero"><div class="bigface">'+portrait(q.player)+'</div><div>'+name(q.player)+'<h2 class="'+(q.result?'red':'blue')+'">'+side(q.result+1)+'</h2></div></div><p>'+t('mask')+'</p>'+actions(a.map(v=>B('answer:'+v,v<0?t('withhold'):t('report')+' · '+side(v+1))).join(''));break
+ case 'audit':body=choices(a.map(x=>x?'archive':'front'));break
+ case 'auditReport':cl='wide';body=tag('private')+cardShelf(q.cards)+'<p>'+t('publish')+'</p>'+nums();break
+ case 'score':{
+    const [,kmt,ccp]=income(s.map)
+    body=tag('round')+' '+s.round+'<div class="report">'+signed(q.change)+' VP</div><div class="stack">'+row('kmt',kmt)+row('ccp',(ccp-11)+' + 11 = '+ccp)+row('loss',-s.loss)+row('missionLoss',-s.missionLoss)+row('track',signed(s.v))+
+    (s.marked.length?'<p class="red">'+t('danger')+' · '+s.marked.map(region).join(', ')+'</p>':'')+row('draw',s.draw)+row('discards',s.discards)+row('removed',s.destroyed)+row('missionCards',sum(s.counts.slice(0,6)))+'</div>'+go();break
+ }
+ case 'end':
+   title=t(!!s.role===!!s.winner?'win':'lose')+' · '+side(s.winner+1)
+   cl='wide outcome'
+   body='<p class="gold">'+logLine(s.log.at(-1))+' · '+signed(s.v)+' VP</p>'+
+    '<div class="roll"><div class="rollHead"><span>'+t('file')+'</span><span>'+t('revealedRole')+'</span><span>'+t('marker')+'</span></div>'+
+    seats.map(i=>'<div class="rollRow"><span>'+portrait(i)+name(i)+'</span><b class="'+(s.identities[i]?'red':'blue')+'">'+t(roles[s.identities[i]])+'</b><span>'+(teamMark(i)||'<small>'+t('unmarked')+'</small>')+'</span></div>').join('')+'</div>'+
+    actions(btn('close','review')+(online?.host===online?.slot&&online?btn('net-again','again','primary'):btn('title','home','primary')));break
+ default:throw Error(k)
+ }
+ show(title,body,cl)
+}
+function teamSelection(){return q.options.find(a=>a.length===selected.length+1&&selected.every(i=>a.includes(i)))}
+function act(action,guided=false){
+ if(drill&&!guided)return coachClick(action)
+ if(action.startsWith('net-'))return netAction(action)
+ if(action.startsWith('learn-')||action==='tutorial')return lesson(action)
+ if(action==='multi')return multiplayer()
+ const [key,a,b]=action.split(':'),n=Number(a)
+ switch(key){
+ case 'new':
+   if(session&&!session.ended)show(t('restart'),actions(btn('close','back')+btn('fresh','start','primary')))
+   else chooseSeat();break
+ case 'fresh':chooseSeat();break
+ case 'seat':launch(true,a==='chief'?0:'officer');break
+ case 'resume':launch(false);break
+ case 'title':if(online)return netAction('net-exit');title();break
+ case 'settings':settings();break
+ case 'close':close();break
+ case 'stock':stock();break
+ case 'dossier':show(identityTitle(),dossier()+actions(btn('close','done')));break
+ case 'officer':inspectSeat(n);break
+ case 'mark':
+   if(b==='3')delete session.marks[n];else session.marks[n]=+b
+   if(online)save('marks.'+online.id+'.'+me,session.marks);else save('match-v16',session);close();render();break
+ case 'tab':tab=n;render();break
+ case 'map':mapMode=mapMode?'':'info';if(mapMode)showMap();else $('atlas').innerHTML='';break
+ case 'unmap':mapMode='';$('atlas').innerHTML='';break
+ case 'zone':focusZone=n;showMap();break
+ case 'move':if(mapMode==='select'&&q.options.includes(focusZone))advance(focusZone);break
+ case 'decision':promptView();break
+ case 'readEvent':showEvent(s.event,false);break
+ case 'advance':advance();break
+ case 'answer':if(q.options.includes(n))advance(n);break
+ case 'keep':advance(null);break
+ case 'appoint':advance(selected.slice());break
+ case 'swap':
+   if(swap<0)swap=n
+   else{const x=selected.indexOf(swap),y=selected.indexOf(n);[selected[x],selected[y]]=[selected[y],selected[x]];swap=-1}
+   promptView();break
+ case 'partner':
+   if(selected.includes(n))selected=selected.filter(i=>i!==n)
+   else {if(selected.length>=sizes[s.event]-1)selected.shift();selected.push(n)}
+   promptView();break
+ case 'submitTeam':if(teamSelection())advance(teamSelection());break
+ }
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-do]')
+ if(target?.disabled)return
+ if(target||e.target.closest('button,input[type=range],select')){
+  if(drill&&target&&!target.classList.contains('lessonTarget'))return coachClick(target.dataset.do)
+  sound.start()
+  const k=target?.dataset.do?.split(':')[0]
+  sound.cue(k==='answer'&&['first','second','destroy'].includes(q?.key)?'paper':
+   ['appoint','submitTeam','keep','move','mark','answer'].includes(k)?'seal':
+   ['readEvent','dossier','stock','officer'].includes(k)?'deal':'tick')
+  if(target)act(target.dataset.do)
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dlg.open&&mapMode)act('unmap')
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-do]')){e.preventDefault();act(e.target.dataset.do)}
+})
+title()
+function stock(){
+ const total=sum(s.counts)
+ const pairs=[0,2,4,6].map(j=>'<section><h3>'+(j===6?t('crisisDept'):tr(posts[4+j/2]))+'</h3>'+
+ [j,j+1].map(i=>'<div class="inventoryItem '+(s.counts[i]?'':'empty')+'"><img alt="" src="assets/'+eventArt[i]+'"><span>'+tr(eventNames[i])+'</span><strong>× '+s.counts[i]+'</strong></div>').join('')+'</section>').join('')
+ show(t('drawLeft')+' · '+total,'<div class="inventory">'+pairs+'</div><p class="muted">'+t(total?'stockNote':'recycleNote')+'</p>','wide')
+}
+function feedback(fresh,previous){
+ const has=k=>fresh.some(v=>v.key===k)
+ if(q.key==='challengeNotice'||q.key==='leadVote')return sound.cue('challengeCall')
+ if(q.key==='challengeResult')return sound.cue(q.passed?'challengeWon':'challengeLost')
+ if(q.key==='cabinetReveal')return sound.cue(q.passed?'pass':'deny')
+ if(q.key==='forcedCabinet')return sound.cue('seal')
+ if(q.key==='end')return sound.finale(!!s.role,!!s.role===!!s.winner)
+ if(q.key==='result')return sound.cue(q.cards[0]?'breakthrough':'setback')
+ if(q.key==='missionResult')return sound.cue(q.n?'loss':'win')
+ if(q.key==='voteReveal')return sound.cue(q.passed?'pass':'deny')
+ if(q.key==='event')return sound.cue(['mil','internal','foreign','crisis'][Math.floor(q.event/2)])
+ if(has('newLeader')||has('appointed')&&previous==='rosterVote')return sound.cue('pass')
+ if(has('blocked')||has('retained')||has('countered')||has('inflate'))return sound.cue('deny')
+ if(has('advanced')||has('aid'))return sound.cue('pass')
+ if(['auditReport','first','destroy','finding','recon'].includes(q.key))sound.cue('deal')
+ else if(q.key==='score'&&q.change)sound.cue(q.change>0?'pass':'deny')
+}
+function dispatchTarget(i,done){
+ const z=zones[i],points=z.pts.split(' ').map(p=>p.split(',').map(Number))
+ const bounds=[0,1].map(k=>{let a=points.map(p=>p[k]);return [Math.min(...a),Math.max(...a)]})
+ const [[x,X],[y,Y]]=bounds,cx=(x+X)/2,cy=(y+Y)/2,h=Math.max((X-x)/1.22,Y-y,16)*1.55
+ const box=[cx-h*.86,cy-h/2,h*1.72,h].join(' ')
+ const frame=document.createElement('dialog')
+ frame.className='dispatch'
+ frame.setAttribute('aria-label',t('operation')+' '+region(i))
+ frame.innerHTML='<div class="fieldBand"><span>'+t('fieldOrder')+'</span><span>'+t('round')+' / '+String(s.round).padStart(2,'0')+'</span></div>'+
+ '<div class="fieldMap"><svg viewBox="'+box+'"><defs><pattern id="etch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(38)"><rect width="7" height="7" fill="#99382b"/><path d="M0 0V7" stroke="#e38055" stroke-width="2"/></pattern></defs>'+
+ zones.map(v=>'<polygon points="'+v.pts+'" stroke="#a58b604f" fill="#55665925" vector-effect="non-scaling-stroke"/>').join('')+
+ '<polygon class="districtCut" points="'+z.pts+'" fill="url(#etch)" stroke="#ffe4a3" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>'+
+ '<span class="reticle"></span><span class="north">▲<br>N</span></div><div class="opName">'+tag('operation')+'<h2>'+region(i)+'</h2><small>'+z.w+' VP</small></div><div class="dispatchLine"></div>'
+ document.body.append(frame);frame.showModal();sound.cue('march')
+ let timer=setTimeout(finish,1950)
+ function finish(){
+   if(!frame.isConnected)return
+   clearTimeout(timer);frame.close();frame.remove();done()
+ }
+ frame.onclick=finish
+ frame.oncancel=e=>{e.preventDefault();finish()}
+ frame.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}}
+}
+
+
+// Rain behind the window frames. Use one clock across table re-renders.
+function roomWeather(){
+ const el=app.querySelector('.weather')
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const c=el.getContext('2d'),shade=el.nextElementSibling
+ el.width=1260;el.height=946;c.scale(2,2)
+ c.beginPath()
+ for(const x of [72,462]){
+  for(let j=0;j<4;j++){
+   const l=x+25*j,b=j===0&&x===72?148:j===3&&x===462?157:185
+   c.rect(l,84,21,36);c.rect(l,124,21,Math.min(32,b-124))
+   if(b>160)c.rect(l,160,21,x===72&&j===1?0:x===462&&j<2?10:25)
+  }
+ }
+ c.clip()
+ const drops=roomWeather.drops??=Array.from({length:210},(_,i)=>({x:Math.random()*124,y:Math.random()*150,s:Math.random(),side:i%2}))
+ const future=()=>performance.now()+50000+Math.random()*35000
+ roomWeather.next??=future()
+ let last=-50
+ function draw(ms){
+  if(!el.isConnected)return
+  requestAnimationFrame(draw)
+  if(ms-last<32)return
+  last=ms
+  if(ms>roomWeather.next){
+   roomWeather.next=future()
+   shade.animate([{opacity:0},{opacity:.65,offset:.13},{opacity:.06,offset:.24},{opacity:.35,offset:.42},{opacity:0}],{duration:260+Math.random()*220})
+  }
+  c.clearRect(60,71,510,123)
+  const wind=.067+.03*Math.sin(ms*.00065)
+  for(const d of drops){
+   const y=(d.y+ms*(.15+d.s*.23))%150
+   const x=66+d.side*390+d.x-y*wind,h=3+d.s*11
+   c.strokeStyle='rgba(177,222,240,'+(.115+d.s*.38)+')'
+   c.lineWidth=.4+.56*d.s;c.beginPath();c.moveTo(x,58+y);c.lineTo(x-h*wind,58+y+h);c.stroke()
+  }
+ }
+ requestAnimationFrame(draw)
+}
+
+
+</script>
+<script>
+'use strict'
+// Reproducible practice hand. Cabinet, target, votes and scoring use the campaign engine.
+let drill=null
+function lesson(cmd){
+ if(cmd!=='tutorial')return
+ drill={page:0,original:session}
+ session={seed:1669,preferred:0,inputs:[],marks:{},chat:[]}
+ launch(false)
+ coachHint()
+}
+function endPractice(){
+ session=drill.original;drill=null;mapMode='';selected=[];swap=-1;tab=0;focusZone=16
+ document.body.classList.remove('practicing')
+ title()
+}
+function steps(){
+ return [
+ ['advance','You are Chiang. Everyone knows you are loyal. Press Next to form your first cabinet. Reach +15 VP to win.|你是蒋介石，忠诚身份公开。点击下一步组建内阁。达到 +15 分即可获胜。'],
+ ['swap:3','Select {3}. We’ll move this officer into the first command post.|点选{3}，准备将其调任第一指挥官。'],
+ ['swap:2','Now select {2} to swap their posts. The first commander draws three cards and passes two.|点选{2}交换职位。第一指挥官抽三张战牌，传递两张。'],
+ ['appoint','Confirm the cabinet. {3} will pass two cards to {1}, who plays the final card. No vote on the first appointment.|确认内阁。{3}将两张战牌交给{1}，由后者打出最后一张。首次任命无需投票。'],
+ ['decision','Your cabinet is in office. Open your turn to give the attack order.|内阁已就任。点击高亮按钮，下达进攻命令。'],
+ ['zone:16','Click C02 on the map. Yan’an borders KMT territory, so you can attack it.|点击地图上的 C02 延安。它与国民党控制区相邻，可以进攻。'],
+ ['move','Press Attack. A win makes Yan’an contested. A Setback costs 1 VP.|点击进攻。获胜使延安变为争夺区，受挫则扣 1 分。'],
+ ['advance','Yan’an is contested. The CCP loses 2 points of territory. Press Next to practice the commanders’ discards.|延安成为争夺区，中共少得 2 分。点击下一步练习两位指挥官的弃牌。'],
+ ['answer:0','Practice only. As first commander, discard the left Breakthrough. One more will reach the second commander.|仅供演练。模拟第一指挥官，弃掉最左边的突破。另一张突破将传给第二指挥官。'],
+ ['answer:1','As second commander, discard the Setback. The remaining Breakthrough wins the battle.|模拟第二指挥官，弃掉受挫。剩下的突破将赢得战斗。'],
+ ['decision','Back as Chiang. The reports of two and one agree. Logistics burned one card after the win. Open the event.|回到蒋介石视角。两张和一张的报告并不矛盾。获胜后后勤部销毁了一张牌。打开事件。'],
+ ['advance','Resolve this event to see the proposed team. Success lets the director preview three war cards.|点击处理事件查看人选。成功后主管可预览三张战牌。'],
+ ['answer:1','Vote Yes. You have two votes on missions. Five votes approve this team. One sabotage costs 2 VP.|投赞成票。任务投票时你有两票。五票即可通过。一人破坏将扣 2 分。'],
+ ['advance','Your votes made it 5–3. Read the votes above the officers, then press Next to reveal the anonymous mission cards.|你的两票使提案以五比三通过。查看军官头像上的投票，点击下一步查看匿名任务结果。'],
+ ['advance','One sabotage. No preview and a 2 VP penalty. Either officer could be responsible. Press Next to make a private note.|有人破坏，无法预览且扣 2 分。两人都有可能。点击下一步，练习私人标记。'],
+ ['officer:3','Click {3} at the table. This officer was on the failed mission. Open the file to record a suspicion.|点击桌旁参加失败任务的{3}，打开档案记录怀疑。'],
+ ['mark:3:1','Mark {3} as a suspected infiltrator. This is a private guess. The mission did not prove who sabotaged it.|将{3}标记为疑似潜伏人员。只有你能看到。这只是推测，任务结果无法证明是谁破坏的。'],
+ ['decision','Your mark now appears on the portrait. Open the round score to see what the mission cost.|头像上已显示标记。打开本轮计分查看任务的代价。'],
+ ['advance','21 KMT points minus 18 CCP points minus 2 for sabotage leaves +1 VP. Press Next for round two.|国民党 21 分减中共 18 分，再扣破坏损失 2 分，净得 1 分。点击下一步进入第二轮。'],
+ ['keep','Find your private mark beside {3}. Keep this cabinet for practice. Even unchanged appointments need a vote now.|查看{3}旁的私人标记。练习保留原内阁。从本轮起即使留任也须表决。'],
+ ['answer:1','Vote Yes to retain the cabinet. Here your vote counts once. Four of seven votes are needed.|投赞成票留任内阁。这里你只有一票，七人中至少四人赞成才能通过。'],
+ ['advance','Approved 4–3. Two rejections would force a third lineup and allow a leadership challenge. If the Sleeper takes power, the CCP wins. Press Next to finish.|四比三通过。连续否决两次将强制任命第三套阵容并允许挑战。潜伏者夺权则中共获胜。点击下一步完成教学。']
+ ]
+}
+function coachHint(){
+ const list=steps(),[action,line]=list[drill.page]
+ document.body.classList.add('practicing')
+ document.querySelectorAll('.lessonTarget').forEach(el=>el.classList.remove('lessonTarget'))
+ document.querySelectorAll('.coach').forEach(el=>el.remove())
+ const root=dlg.open?dlg:app
+ const target=root.querySelector('[data-do="'+action+'"]')
+ const bar=document.createElement('section')
+ bar.className='coach'
+ const tip=tr(line).replace(/\{(\d)\}/g,(_,i)=>displayName(+i))
+ bar.innerHTML='<div><b>'+t('tutorial')+' · '+(drill.page+1)+' / '+list.length+'</b>'+B('learn-quit',tr('Exit tutorial|退出教学'),'small')+'</div><span role="status">'+tip+'</span><i style="width:'+((drill.page+1)*100/list.length)+'%"></i>'
+ if(dlg.open){dlg.querySelector('.head button')?.remove();dlg.prepend(bar)}
+ else app.querySelector('.dock').before(bar)
+ const district=$('district');if(district)district.disabled=true
+ $('msg').disabled=true
+ target.classList.add('lessonTarget')
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function coachPresent(){
+ if(drill.page===8){drill.hand=[1,1,0];return practiceCards(true)}
+ if(['roster','result','teamVote','missionResult','rosterVote','cabinetReveal'].includes(q.key))promptView()
+ coachHint()
+}
+function practiceCards(first){
+ if(first)drill.event=q
+ q={key:first?'first':'second',cards:drill.hand,options:drill.hand.map((_,i)=>i)}
+ show(tr('Practice replay · Normally private|模拟复盘 · 实战中保密'),cardShelf(q.cards,true),'cards')
+ coachHint()
+}
+function coachClick(action){
+ if(action==='learn-quit')return endPractice()
+ const list=steps(),page=drill.page
+ if(action!==list[page][0]){
+  const guide=document.querySelector('.coach span')
+  if(guide){
+   guide.textContent=tr('Try the gold highlight. |请点击金色高亮处。')+tr(list[page][1]).replace(/\{(\d)\}/g,(_,i)=>displayName(+i))
+   const el=document.querySelector('.lessonTarget')
+   el.scrollIntoView({block:'nearest'});el.focus({preventScroll:true})
+  }
+  return
+ }
+ if(page===list.length-1)return endPractice()
+ drill.page++
+ if(page===8||page===9){
+  drill.hand.splice(Number(action.split(':')[1]),1)
+  if(page===8)return practiceCards(false)
+  q=drill.event;close();render();coachHint();return
+ }
+
+ if(page===4)focusZone=17
+ if(['advance','move','appoint','keep'].includes(action)||action.startsWith('answer:')){
+
+  return act(action,true)
+ }
+ act(action,true);coachHint()
+}
+dlg.addEventListener('cancel',e=>{if(drill){e.preventDefault();endPractice()}})
+document.addEventListener('keydown',e=>{
+ if(drill&&e.key==='Escape'&&!document.querySelector('.dispatch')){
+  e.preventDefault();e.stopImmediatePropagation();endPractice()
+ }
+},true)
+
+</script>
+<script>
+'use strict'
+Object.assign(strings,{
+ room:'Command room|指挥室|指揮室',hostRoom:'Create room|创建房间|建立房間',joinRoom:'Join room|加入房间|加入房間',
+ nick:'Your name|你的昵称|你的暱稱',invite:'Invite link|邀请链接|邀請連結',copyLink:'Copy invite link|复制邀请链接|複製邀請連結',copied:'Link copied|已复制|已複製',
+ randomAll:'Randomize all roles|全部身份随机|全部身分隨機',chiefPick:'Starting Generalissimo|初任委员长|初任委員長',
+ shuffleInfo:'All seven seats are shuffled before each game. AI fills open places. Only the Generalissimo is publicly loyal.|每局随机排列七个座位。空位由电脑补齐。仅初任委员长的忠诚身份公开。|每局隨機排列七個座位。空位由電腦補齊。僅初任委員長的忠誠身分公開。',
+ startRoom:'Start game|开始游戏|開始遊戲',exitRoom:'Leave room|离开房间|離開房間',waitingHost:'Waiting for host|等待房主|等待房主',hostLabel:'Host|房主',
+ again:'Back to lobby|返回大厅|返回大廳',awaiting:'Waiting|等待中',
+ retryNet:'Reconnecting…|正在重连…|正在重新連線…',confirmExit:'Leave this seat to the AI?|确定交由电脑接替？|確定交由電腦接替？',invalidName:'Enter a name of 1–16 letters or numbers.|请输入1至16个字符的昵称。|請輸入1至16個字元的暱稱。',
+ linkHelp:'Share this link privately. Check the names before starting. Refresh this tab to reconnect within two minutes.|请私下分享链接，开局前核对昵称。断线后请在两分钟内刷新本页重连。|請私下分享連結，開局前核對暱稱。斷線後請在兩分鐘內重新整理本頁。'
+})
+const publicGame='https://anzhan-high-command-1945.mildmanta8.chatgpt.site/'
+const onlineLocal=location.protocol==='file:'
+let roomKey='',token='',timerNet,netBusy=false,lastView='',lastLobby='',netRev='',lost=0
+const roomFrom=text=>(text.match(/(?:^|#room=)([a-f0-9]{32})$/)||[])[1]||''
+function persistSeat(){
+ try{sessionStorage.setItem('azroom.'+roomKey,token)}catch{}
+}
+function multiplayer(){
+ if(onlineLocal)return location.assign(publicGame+'#multiplayer')
+ const key=roomFrom(location.hash)
+ show(t('multi'),'<div class="stack"><label>'+t('nick')+'<input id="netName" maxlength="16" autocomplete="off" value="'+escapeText(loadData('nickname')||'')+'"></label>'+
+ (key?'':btn('net-create','hostRoom','primary')+'<hr>')+
+ '<label>'+t('invite')+'<input id="invite" autocomplete="off" value="'+(key?escapeText(location.href):'')+'"></label>'+btn('net-join','joinRoom',key?'primary':'')+
+ '<p class="muted">'+t('linkHelp')+'</p><p id="netError" class="red" role="alert"></p></div>','network')
+}
+function roomLobby(){
+ const host=online.host===online.slot
+ const label=i=>online.nicks[i]?escapeText(online.nicks[i]):'AI '+(i+1)
+ const list=seats.map(i=>'<div class="seatRow"><b>'+label(i)+'</b><small>'+(i===online.slot?t('you')+' ':'')+(i===online.host?t('hostLabel'):'')+'</small></div>').join('')
+ show(t('room')+' · '+online.nicks.filter(Boolean).length+' / 7','<div class="stack"><div class="lobbySeats">'+list+'</div><p class="muted">'+t('shuffleInfo')+'</p>'+
+ '<label>'+t('chiefPick')+'<select id="general" '+(host?'':'disabled')+'>'+[-1,...seats].map(i=>'<option value="'+i+'" '+(i===online.chief?'selected':'')+'>'+(i<0?t('randomAll'):label(i))+'</option>').join('')+'</select></label>'+
+ '<input id="share" aria-label="'+t('invite')+'" readonly value="'+escapeText(location.href)+'">'+btn('net-copy','copyLink')+
+ '<p class="muted">'+t('linkHelp')+'</p><p id="netError" role="alert" class="red"></p></div>'+
+ actions(btn('net-leave','exitRoom')+(host?btn('net-start','startRoom','primary'):tag('waitingHost'))),'network','')
+ $('general').onchange=e=>sendRoom('chief',{chief:+e.target.value})
+}
+function netError(msg){
+ const el=$('netError')
+ if(el&&dlg.open)el.textContent=msg
+ else{
+  let tip=$('netTip')
+  if(!tip){tip=document.createElement('p');tip.id='netTip';document.body.append(tip)}
+  tip.textContent=msg;setTimeout(()=>tip.remove(),3500)
+ }
+}
+function clearRoom(){
+ clearTimeout(timerNet);online=null;me=0;roomKey='';token='';lastLobby=lastView=netRev='';lost=0
+ session=loadData('match-v16');history.replaceState(null,'',location.pathname);title()
+}
+function netAction(k){
+
+ if(k==='net-create'||k==='net-join'){
+  const nick=$('netName').value.trim()
+  if(!/^[\p{L}\p{N} _.-]{1,16}$/u.test(nick))return netError(t('invalidName'))
+  save('nickname',nick);roomKey=k==='net-join'?roomFrom($('invite').value.trim()):''
+  token=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+  return sendRoom(k==='net-join'?'join':'create',{nick})
+ }
+ if(k==='net-copy'){
+  const a=$('share');a.select()
+  const ok=()=>{const b=dlg.querySelector('[data-do="net-copy"]');if(b)b.textContent=t('copied')}
+  if(navigator.clipboard)navigator.clipboard.writeText(a.value).then(ok,()=>a.select())
+  else if(document.execCommand('copy'))ok()
+ }else if(k==='net-start')sendRoom('start',{chief:+$('general').value,lineup:JSON.stringify(online.nicks)})
+ else if(k==='net-exit')show(t('exitRoom'),'<p>'+t('confirmExit')+'</p>'+actions(btn('close','back')+btn('net-leave','exitRoom','primary')))
+ else if(k==='net-leave')sendRoom('leave')
+ else if(k==='net-again')sendRoom('rematch')
+}
+function presentRoom(v){
+ const before=online;online=v;netRev=v.rev
+ if(!v.live){
+   if(playing){playing=false;sound.reset();title()}
+   lastView=''
+   const key=JSON.stringify([v.nicks,v.host,v.chief])
+   if(lastLobby!==key||!dlg.open)roomLobby()
+   lastLobby=key;return
+ }
+ lastLobby=''
+ const key=v.id+'-'+v.step+'-'+v.prompt.key
+ if(lastView===key){
+  if(q.key==='awaiting'){q=v.prompt;const h=app.querySelector('.dock h3');if(h)h.textContent=t('awaiting')+' · '+list(q.waiting)}
+  if(before.chat.length!==v.chat.length||before.chat.at(-1)?.text!==v.chat.at(-1)?.text)feed()
+  if(v.state.over&&before.host!==v.host)promptView()
+  return
+ }
+ const first=!lastView||v.id!==before?.id
+ lastView=key;me=v.me;playing=true
+ if(first){session={marks:loadData('marks.'+v.id+'.'+me)||{},chat:[]};tab=0;sound.set()}
+ const fresh=v.state.log.slice(first?v.state.log.length:s.log.length),prior=q?.key
+ close();s=v.state;q=v.prompt;selected=[];swap=-1;mapMode=''
+ function draw(){
+  if(online!==null&&lastView===key){
+   render();feedback(fresh,prior)
+   if(!['awaiting','attack','orders','counter','voteReveal'].includes(q.key))promptView()
+  }
+ }
+ if(q.key==='ordersIn')dispatchTarget(q.region,draw);else draw()
+}
+async function sendRoom(op,fields={}){
+ if(netBusy){
+  if(op!=='poll')setTimeout(()=>{if(!fields.id||online?.id===fields.id&&(fields.step==null||online.step===fields.step))sendRoom(op,fields)},125)
+  return
+ }
+ netBusy=true;clearTimeout(timerNet)
+ try{
+  const res=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,room:roomKey,token,rev:netRev,...fields}),signal:AbortSignal.timeout(12000)})
+  const v=await res.json()
+  if(v.error){
+   if(['Seat unavailable','Room unavailable','Room expired'].includes(v.error)&&op==='poll'){clearRoom();multiplayer()}
+   netError(v.error);return
+  }
+  lost=0
+  if(v.same)return
+  if(v.left)return clearRoom()
+  if(!online){roomKey=v.room;persistSeat();history.replaceState(null,'','#room='+roomKey)}
+  presentRoom(v)
+ }catch(e){console.error(e);if(++lost===1||!online)netError(t('retryNet'))}
+ finally{
+  netBusy=false
+  if(online)timerNet=setTimeout(()=>sendRoom('poll'),document.hidden?4500:online.live?1350:1800)
+ }
+}
+dlg.addEventListener('cancel',e=>{if(online&&!online.live)e.preventDefault()})
+if(!onlineLocal&&roomFrom(location.hash)){
+ roomKey=roomFrom(location.hash)
+ try{token=sessionStorage.getItem('azroom.'+roomKey)||''}catch{}
+ if(token)sendRoom('poll');else multiplayer()
+}else if(location.hash==='#multiplayer')multiplayer()
+
+
+</script>
+</body>
+</html>
